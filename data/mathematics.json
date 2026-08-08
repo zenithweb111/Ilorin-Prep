@@ -1,0 +1,422 @@
+[
+  {
+    "id": 1,
+    "question": "Given that p = 3/7, q = 5/9, and r = 11/21, evaluate (p + q - r) ÷ (q - p) and express your answer as a fraction in its lowest terms.",
+    "options": {
+      "A": "29/8",
+      "B": "8/29",
+      "C": "29/24",
+      "D": "24/29"
+    },
+    "answer": "A",
+    "explanation": "LCM of 7, 9, and 21 is 63. Convert each fraction: p = 27/63, q = 35/63, r = 33/63. p + q - r = (27+35-33)/63 = 29/63. q - p = (35-27)/63 = 8/63. (p + q - r) ÷ (q - p) = (29/63) ÷ (8/63) = (29/63) × (63/8) = 29/8.",
+    "subject": "Mathematics",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 2,
+    "question": "A bag contains red, blue, and green marbles in the ratio 3:5:2. If there are 60 marbles in total, how many blue marbles are there?",
+    "options": {
+      "A": "18",
+      "B": "24",
+      "C": "30",
+      "D": "36"
+    },
+    "answer": "C",
+    "explanation": "Total parts = 3+5+2 = 10. Each part = 60/10 = 6. Blue marbles = 5 × 6 = 30.",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 3,
+    "question": "A student scored 65% in an exam. If the total marks available were 120, how many marks did the student score?",
+    "options": {
+      "A": "72",
+      "B": "75",
+      "C": "78",
+      "D": "80"
+    },
+    "answer": "C",
+    "explanation": "65% of 120 = 65/100 × 120 = 0.65 × 120 = 78 marks.",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 4,
+    "question": "A rectangle has length 12 cm and width 8 cm. What is the area of the rectangle in square centimetres?",
+    "options": {
+      "A": "40",
+      "B": "72",
+      "C": "96",
+      "D": "108"
+    },
+    "answer": "C",
+    "explanation": "Area of a rectangle = length × width = 12 × 8 = 96 cm².",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 5,
+    "question": "Factorise x² - 9 completely.",
+    "options": {
+      "A": "(x-3)(x-3)",
+      "B": "(x+3)(x+3)",
+      "C": "(x-3)(x+3)",
+      "D": "(x-9)(x+1)"
+    },
+    "answer": "C",
+    "explanation": "x² - 9 is a difference of squares: x² - 3² = (x-3)(x+3).",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 6,
+    "question": "Expand (2x + 3)(x - 4).",
+    "options": {
+      "A": "2x² - 5x - 12",
+      "B": "2x² - 8x + 12",
+      "C": "2x² + 5x - 12",
+      "D": "2x² - 11x - 12"
+    },
+    "answer": "A",
+    "explanation": "(2x+3)(x-4) = 2x(x) + 2x(-4) + 3(x) + 3(-4) = 2x² - 8x + 3x - 12 = 2x² - 5x - 12.",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 7,
+    "question": "Solve for x: 3x - 7 = 14",
+    "options": {
+      "A": "5",
+      "B": "7",
+      "C": "9",
+      "D": "11"
+    },
+    "answer": "B",
+    "explanation": "3x - 7 = 14 → 3x = 21 → x = 7.",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 8,
+    "question": "Simplify 2a + 3b - a + 4b.",
+    "options": {
+      "A": "a + 7b",
+      "B": "3a + 7b",
+      "C": "a - b",
+      "D": "2a + 7b"
+    },
+    "answer": "A",
+    "explanation": "Collect like terms: 2a - a = a, 3b + 4b = 7b. So a + 7b.",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 9,
+    "question": "A rectangular field is 45 m long and 30 m wide. What is the perimeter of the field in metres?",
+    "options": {
+      "A": "75",
+      "B": "150",
+      "C": "300",
+      "D": "450"
+    },
+    "answer": "B",
+    "explanation": "Perimeter of a rectangle = 2(l + w) = 2(45 + 30) = 2 × 75 = 150 m.",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 10,
+    "question": "Simplify 2log₂8 + log₂4.",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "answer": "D",
+    "explanation": "2log₂8 = 2 × 3 = 6. log₂4 = 2. Sum = 6 + 2 = 8.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 11,
+    "question": "How many ways can 6 students be arranged in a row for a photograph?",
+    "options": {
+      "A": "120",
+      "B": "360",
+      "C": "720",
+      "D": "1080"
+    },
+    "answer": "C",
+    "explanation": "Number of arrangements = 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720.",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 12,
+    "question": "Factorise 3x² - 10x - 8.",
+    "options": {
+      "A": "(3x+2)(x-4)",
+      "B": "(3x-2)(x+4)",
+      "C": "(x+2)(3x-4)",
+      "D": "(3x+4)(x-2)"
+    },
+    "answer": "A",
+    "explanation": "3x² - 10x - 8 = (3x+2)(x-4). Check: (3x+2)(x-4) = 3x² - 12x + 2x - 8 = 3x² - 10x - 8. The other options give: (3x-2)(x+4) = 3x² + 12x - 2x - 8 = 3x² + 10x - 8; (x+2)(3x-4) = 3x² - 4x + 6x - 8 = 3x² + 2x - 8; (3x+4)(x-2) = 3x² - 6x + 4x - 8 = 3x² - 2x - 8.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 13,
+    "question": "A car travels 240 km in 4 hours. What is the average speed in km/h?",
+    "options": {
+      "A": "50",
+      "B": "55",
+      "C": "60",
+      "D": "65"
+    },
+    "answer": "C",
+    "explanation": "Average speed = distance/time = 240/4 = 60 km/h.",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 14,
+    "question": "Simplify (3/4) ÷ (2/3).",
+    "options": {
+      "A": "1/2",
+      "B": "8/9",
+      "C": "9/8",
+      "D": "2/3"
+    },
+    "answer": "C",
+    "explanation": "Dividing by a fraction is the same as multiplying by its reciprocal. (3/4) × (3/2) = 9/8.",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 15,
+    "question": "Find the value of x in the equation 2^(x+1) = 16.",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": "B",
+    "explanation": "16 = 2⁴, so 2^(x+1) = 2⁴, therefore x+1 = 4, x = 3.",
+    "subject": "Mathematics",
+    "difficulty": "medium"
+  },
+  {
+    "id": 16,
+    "question": "How many different committees of 3 people can be formed from a group of 8 people?",
+    "options": {
+      "A": "24",
+      "B": "48",
+      "C": "56",
+      "D": "84"
+    },
+    "answer": "C",
+    "explanation": "This is a combination: C(8,3) = 8!/(3! × 5!) = (8×7×6)/(3×2×1) = 336/6 = 56.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 17,
+    "question": "A cylinder has a radius of 7 cm and a height of 10 cm. What is the volume of the cylinder? (Use π = 22/7)",
+    "options": {
+      "A": "1540 cm³",
+      "B": "3080 cm³",
+      "C": "770 cm³",
+      "D": "220 cm³"
+    },
+    "answer": "A",
+    "explanation": "Volume of cylinder = πr²h = 22/7 × 7² × 10 = 22/7 × 49 × 10 = 22 × 7 × 10 = 1540 cm³.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 18,
+    "question": "Solve the simultaneous equations: 2x + y = 10 and 3x - y = 5.",
+    "options": {
+      "A": "x=3, y=4",
+      "B": "x=5, y=0",
+      "C": "x=2, y=6",
+      "D": "x=4, y=2"
+    },
+    "answer": "A",
+    "explanation": "Add the equations: 2x + y + 3x - y = 10 + 5 → 5x = 15 → x = 3. Substitute x=3 into 2(3)+y=10 → 6+y=10 → y=4.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 19,
+    "question": "Find the value of log₂(32) + log₂(8).",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "answer": "D",
+    "explanation": "log₂32 = 5 (since 2⁵ = 32). log₂8 = 3 (since 2³ = 8). Sum = 5 + 3 = 8.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 20,
+    "question": "Expand (3x - 2)².",
+    "options": {
+      "A": "9x² - 12x + 4",
+      "B": "9x² - 6x + 4",
+      "C": "9x² - 12x - 4",
+      "D": "9x² + 12x + 4"
+    },
+    "answer": "A",
+    "explanation": "(3x - 2)² = (3x)² - 2(3x)(2) + 2² = 9x² - 12x + 4.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 21,
+    "question": "A man invests ₦50,000 at 10% simple interest per year for 3 years. What is the total amount after 3 years?",
+    "options": {
+      "A": "₦55,000",
+      "B": "₦60,000",
+      "C": "₦65,000",
+      "D": "₦75,000"
+    },
+    "answer": "C",
+    "explanation": "Simple Interest = PRT/100 = 50000 × 10 × 3 / 100 = ₦15,000. Total amount = Principal + Interest = 50000 + 15000 = ₦65,000.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 22,
+    "question": "Factorise 6x² - 5x - 6.",
+    "options": {
+      "A": "(2x+3)(3x-2)",
+      "B": "(2x-3)(3x+2)",
+      "C": "(3x+2)(2x+3)",
+      "D": "(3x-2)(2x-3)"
+    },
+    "answer": "B",
+    "explanation": "6x² - 5x - 6 = (2x-3)(3x+2). Expanding gives 6x² + 4x - 9x - 6 = 6x² - 5x - 6.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 23,
+    "question": "The ratio of boys to girls in a school is 7:5. If there are 240 girls, how many boys are there?",
+    "options": {
+      "A": "280",
+      "B": "300",
+      "C": "336",
+      "D": "420"
+    },
+    "answer": "C",
+    "explanation": "Let boys = 7x, girls = 5x. 5x = 240 → x = 48. Boys = 7 × 48 = 336.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 24,
+    "question": "A cone has a radius of 6 cm and a slant height of 10 cm. What is the curved surface area of the cone? (Use π = 3.14)",
+    "options": {
+      "A": "113.04 cm²",
+      "B": "188.4 cm²",
+      "C": "226.08 cm²",
+      "D": "282.6 cm²"
+    },
+    "answer": "B",
+    "explanation": "Curved surface area of a cone = πrl = 3.14 × 6 × 10 = 188.4 cm².",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 25,
+    "question": "If 3^(2x-1) = 27, find the value of x.",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "B",
+    "explanation": "27 = 3³, so 3^(2x-1) = 3³, therefore 2x-1 = 3, 2x = 4, x = 2.",
+    "subject": "Mathematics",
+    "difficulty": "hard"
+  },
+  {
+    "id": 26,
+    "question": "How many ways can 4 books be arranged on a shelf if 2 specific books must always be together?",
+    "options": {
+      "A": "6",
+      "B": "12",
+      "C": "24",
+      "D": "48"
+    },
+    "answer": "B",
+    "explanation": "Treat the 2 specific books as one unit. Then we have 3 units (the pair + 2 other books) to arrange = 3! = 6 ways. The 2 books within the pair can be arranged in 2! = 2 ways. Total = 6 × 2 = 12.",
+    "subject": "Mathematics",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 27,
+    "question": "Simplify (x² - 16)/(x² - 8x + 16).",
+    "options": {
+      "A": "(x+4)/(x-4)",
+      "B": "(x-4)/(x+4)",
+      "C": "(x+4)/(x+4)",
+      "D": "(x-4)/(x-4)"
+    },
+    "answer": "A",
+    "explanation": "x² - 16 = (x-4)(x+4). x² - 8x + 16 = (x-4)(x-4). So (x²-16)/(x²-8x+16) = [(x-4)(x+4)]/[(x-4)(x-4)] = (x+4)/(x-4), provided x ≠ 4.",
+    "subject": "Mathematics",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 28,
+    "question": "A rectangular tank measures 2 m by 1.5 m by 1 m. How many litres of water can it hold? (1 m³ = 1000 litres)",
+    "options": {
+      "A": "1500",
+      "B": "2000",
+      "C": "2500",
+      "D": "3000"
+    },
+    "answer": "D",
+    "explanation": "Volume = 2 × 1.5 × 1 = 3 m³. 3 m³ × 1000 = 3000 litres.",
+    "subject": "Mathematics",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 29,
+    "question": "If 2x + y = 7 and x - y = 2, find the value of 3x + 2y.",
+    "options": {
+      "A": "9",
+      "B": "11",
+      "C": "13",
+      "D": "15"
+    },
+    "answer": "B",
+    "explanation": "Solve x - y = 2 → x = y+2. Substitute into 2x+y=7: 2(y+2)+y=7 → 2y+4+y=7 → 3y=3 → y=1. Then x=3. 3x+2y = 3(3)+2(1) = 9+2=11.",
+    "subject": "Mathematics",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 30,
+    "question": "A committee of 4 people is to be selected from 5 men and 3 women. How many committees can be formed if at least 2 women must be included?",
+    "options": {
+      "A": "15",
+      "B": "20",
+      "C": "30",
+      "D": "35"
+    },
+    "answer": "D",
+    "explanation": "Case 1: 2 women and 2 men: C(3,2) × C(5,2) = 3 × 10 = 30. Case 2: 3 women and 1 man: C(3,3) × C(5,1) = 1 × 5 = 5. Total = 30 + 5 = 35.",
+    "subject": "Mathematics",
+    "difficulty": "very hard"
+  }
+]

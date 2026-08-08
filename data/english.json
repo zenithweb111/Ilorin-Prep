@@ -1,0 +1,702 @@
+[
+  {
+    "id": 1,
+    "question": "Which of the following words is correctly spelt?",
+    "options": {
+      "A": "Acommodate",
+      "B": "Accommodate",
+      "C": "Accomodate",
+      "D": "Accomadate"
+    },
+    "answer": "B",
+    "explanation": "'Accommodate' is correctly spelt with double 'c' and double 'm'. It means 'to provide space or lodging for'. The common error is to miss one of the double letters, as in the other options.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 2,
+    "question": "Choose the correctly spelt word to complete the sentence:\n\nThe professor's __________ lecture was both informative and engaging.",
+    "options": {
+      "A": "illuminating",
+      "B": "iluminating",
+      "C": "illumminating",
+      "D": "illumunating"
+    },
+    "answer": "A",
+    "explanation": "'Illuminating' is the correct spelling. It means providing insight or helping someone understand something clearly. The word contains double 'l' and double 'n'.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 3,
+    "question": "Which of the following words is NOT correctly spelt?",
+    "options": {
+      "A": "Embarrass",
+      "B": "Millennium",
+      "C": "Occasion",
+      "D": "Seperate"
+    },
+    "answer": "D",
+    "explanation": "'Seperate' is the incorrect spelling. The correct spelling is 'Separate' with an 'a' after the 'p'. The other words are correctly spelt. 'Separate' means 'to divide or distinguish'.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 4,
+    "question": "Choose the correctly spelt word:",
+    "options": {
+      "A": "unanimous",
+      "B": "unanimus",
+      "C": "unanymous",
+      "D": "unanimouse"
+    },
+    "answer": "A",
+    "explanation": "'Unanimous' is correctly spelt. It means fully agreed upon or having the same opinion. The other options contain spelling errors.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 5,
+    "question": "If I ___________ you, I would not have made that mistake.",
+    "options": {
+      "A": "had been",
+      "B": "were",
+      "C": "have been",
+      "D": "would have been"
+    },
+    "answer": "B",
+    "explanation": "This is a subjunctive mood construction expressing an unreal condition. In the subjunctive, 'were' is used for all persons, including the first-person singular. 'If I were you' is a fixed expression.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 6,
+    "question": "The principal, together with the teachers, ___________ attending the ceremony.",
+    "options": {
+      "A": "are",
+      "B": "were",
+      "C": "have been",
+      "D": "is"
+    },
+    "answer": "D",
+    "explanation": "The subject is the singular noun 'the principal'. The phrase 'together with the teachers' is a parenthetical addition and does not affect the verb. Singular subjects take singular verbs.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 7,
+    "question": "Neither the students nor the teacher ___________ happy with the result.",
+    "options": {
+      "A": "are",
+      "B": "were",
+      "C": "have been",
+      "D": "is"
+    },
+    "answer": "D",
+    "explanation": "With the correlative conjunction 'neither...nor', the verb agrees with the subject closest to it. Here, 'the teacher' is singular, so the singular verb 'is' is correct. This is the rule of proximity.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 8,
+    "question": "I would have called you if I ___________ your number.",
+    "options": {
+      "A": "have",
+      "B": "had had",
+      "C": "had",
+      "D": "would have"
+    },
+    "answer": "B",
+    "explanation": "This is a third conditional sentence expressing an unreal past condition. The correct structure is 'if + past perfect' (had + past participle). 'Had had' is the past perfect form of the verb 'have'.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 9,
+    "question": "The committee ___________ agreed to review the policy next month.",
+    "options": {
+      "A": "has",
+      "B": "have",
+      "C": "are",
+      "D": "were"
+    },
+    "answer": "A",
+    "explanation": "Collective nouns like 'committee' are treated as singular when the group acts as a unified body. In this context, the committee is making a single decision, so the singular verb 'has' is correct.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 10,
+    "question": "Every one of the candidates ___________ submitted their application.",
+    "options": {
+      "A": "has",
+      "B": "have",
+      "C": "were",
+      "D": "are"
+    },
+    "answer": "A",
+    "explanation": "'Every one' is a singular expression, so it takes a singular verb. The phrase 'of the candidates' is a prepositional phrase that does not affect verb agreement. The correct verb is 'has'.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 11,
+    "question": "Choose the correct option to complete the sentence:\n\nThe only one of the students who __________ qualified for the scholarship is Mary.",
+    "options": {
+      "A": "are",
+      "B": "has",
+      "C": "have",
+      "D": "were"
+    },
+    "answer": "B",
+    "explanation": "The phrase 'the only one' is singular, so the relative clause refers to the singular noun 'one'. Therefore, 'has qualified' is correct.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 12,
+    "question": "Not only ___________ the exam, but she also scored the highest mark.",
+    "options": {
+      "A": "she passed",
+      "B": "did she pass",
+      "C": "she has passed",
+      "D": "passed she"
+    },
+    "answer": "B",
+    "explanation": "When a sentence begins with a negative adverbial like 'not only', inversion occurs, placing the auxiliary verb before the subject. Therefore, 'did she pass' is the correct structure.",
+    "subject": "English Language",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 13,
+    "question": "The committee has finally decided ___________ the proposal.",
+    "options": {
+      "A": "to accept",
+      "B": "accepting",
+      "C": "for accepting",
+      "D": "on accepting"
+    },
+    "answer": "A",
+    "explanation": "The verb 'decide' is correctly followed by the infinitive 'to + verb' in this context. 'Decide to accept' is the standard construction. While 'decide on' is possible, it changes the nuance and is less direct.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 14,
+    "question": "Read the passage below and answer the question that follows.\n\nThe industrial revolution brought unprecedented changes to society, transforming agrarian economies into industrial powerhouses. However, this progress came at a significant cost to the environment and human health. The burning of fossil fuels, the rise of factories, and rapid urbanization led to severe pollution and working conditions that were often deplorable. Despite these challenges, the period also witnessed remarkable innovations in science, technology, and medicine that laid the foundation for modern civilization.\n\nWhat does the author suggest about the industrial revolution?",
+    "options": {
+      "A": "It was entirely beneficial to society.",
+      "B": "It had both positive and negative effects.",
+      "C": "It primarily affected the environment.",
+      "D": "It was a period of stagnation."
+    },
+    "answer": "B",
+    "explanation": "The author presents a balanced view, mentioning both progress ('unprecedented changes', 'remarkable innovations') and costs ('severe pollution', 'deplorable working conditions'). This suggests the industrial revolution had both positive and negative effects.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 15,
+    "question": "According to the passage, what happened alongside the progress brought by the Industrial Revolution?",
+    "options": {
+      "A": "It eliminated environmental problems.",
+      "B": "It was accompanied by significant environmental and health costs.",
+      "C": "It prevented scientific innovation.",
+      "D": "It had no effect on human health."
+    },
+    "answer": "B",
+    "explanation": "The passage states that the progress of the Industrial Revolution came at a significant cost, including pollution and poor working conditions. Therefore, the correct answer is B.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 16,
+    "question": "Read the passage above. The word 'unprecedented' most likely means:",
+    "options": {
+      "A": "unpreventable",
+      "B": "unpredictable",
+      "C": "unparalleled",
+      "D": "unexpected"
+    },
+    "answer": "C",
+    "explanation": "'Unprecedented' means never done or known before, having no previous example. The best synonym is 'unparalleled' (having no equal or match). 'Unpredictable' and 'unexpected' don't capture the sense of being without precedent.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 17,
+    "question": "Read the passage below and answer the question that follows.\n\nThe concept of sustainable development has gained significant traction in recent decades as the global community grapples with the consequences of unchecked economic growth. While traditional development models prioritize immediate economic gains, sustainable development advocates for a more holistic approach that balances economic, social, and environmental considerations. Critics argue that this balanced approach often comes at the expense of rapid economic growth, potentially stalling progress in developing nations. However, proponents counter that sustainable development offers a more resilient and equitable path to long-term prosperity.\n\nThe author's presentation of sustainable development can best be described as:",
+    "options": {
+      "A": "Completely supportive",
+      "B": "Completely opposed",
+      "C": "Balanced, presenting both advantages and criticisms",
+      "D": "Unconcerned with its effects"
+    },
+    "answer": "C",
+    "explanation": "The author presents arguments from both critics and proponents. Rather than strongly supporting or rejecting sustainable development, the passage gives a balanced account of its potential benefits and drawbacks.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 18,
+    "question": "Read the passage above. According to the passage, advocates of sustainable development believe that:",
+    "options": {
+      "A": "Economic growth should be prioritized above all else.",
+      "B": "Traditional development models are superior.",
+      "C": "Balanced growth leads to more resilient prosperity.",
+      "D": "Developing nations should not pursue economic growth."
+    },
+    "answer": "C",
+    "explanation": "The passage states that proponents argue sustainable development 'offers a more resilient and equitable path to long-term prosperity'. Option C captures this idea of balanced growth leading to resilience.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 19,
+    "question": "Read the passage below and answer the question that follows.\n\nThe proliferation of digital technologies has fundamentally altered the way societies interact, communicate, and conduct business. Social media platforms, while fostering unprecedented connectivity, have also created environments where misinformation can spread rapidly. Despite efforts by platform companies to address these challenges, the sheer volume of content makes comprehensive moderation nearly impossible. Some critics argue that governments should take a more active role in regulating these platforms, while others contend that such regulation would infringe upon freedom of expression. The debate continues, with both sides presenting compelling arguments.\n\nWhat can be inferred about the regulation of digital platforms?",
+    "options": {
+      "A": "Government regulation has already been implemented.",
+      "B": "There is no viable solution to platform regulation.",
+      "C": "The issue remains unresolved with valid arguments on both sides.",
+      "D": "Platform companies should not be held responsible."
+    },
+    "answer": "C",
+    "explanation": "The passage indicates that 'the debate continues, with both sides presenting compelling arguments', suggesting the issue is unresolved. The text does not state that regulation has been implemented or that there is no solution.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 20,
+    "question": "Read the passage above. The word 'proliferation' most nearly means:",
+    "options": {
+      "A": "reduction",
+      "B": "rapid increase",
+      "C": "controlled spread",
+      "D": "technological advancement"
+    },
+    "answer": "B",
+    "explanation": "'Proliferation' means rapid growth or increase in numbers. In the context of 'The proliferation of digital technologies', it indicates the rapid expansion and widespread adoption of these technologies.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 21,
+    "question": "In the context of the sentence, the word 'arduous' most nearly means: 'The journey through the mountains was arduous, testing the limits of even the most experienced climbers.'",
+    "options": {
+      "A": "boring",
+      "B": "difficult",
+      "C": "dangerous",
+      "D": "long"
+    },
+    "answer": "B",
+    "explanation": "'Arduous' means requiring considerable effort and involving strenuous physical or mental exertion. While the journey might also be 'dangerous' or 'long', the primary meaning here is 'difficult'.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 22,
+    "question": "What is the antonym of 'meticulous'?",
+    "options": {
+      "A": "careful",
+      "B": "precise",
+      "C": "careless",
+      "D": "thorough"
+    },
+    "answer": "C",
+    "explanation": "'Meticulous' means showing great attention to detail and precision. Its direct antonym is 'careless', which means not giving enough attention. 'Careful' and 'thorough' are synonyms, while 'precise' relates to accuracy.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 23,
+    "question": "Choose the word that best completes the sentence: The company's new policy was designed to ___________ innovation among its employees.",
+    "options": {
+      "A": "stifle",
+      "B": "foster",
+      "C": "hinder",
+      "D": "limit"
+    },
+    "answer": "B",
+    "explanation": "'Foster' means to encourage or promote the development of something. A policy designed to encourage innovation would 'foster' it. The other options all mean to restrict or reduce, which would be contrary to the purpose.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 24,
+    "question": "In the context of the sentence, the word 'tenuous' most nearly means: 'The connection between the two events was tenuous at best, making it difficult to establish a causal relationship.'",
+    "options": {
+      "A": "strong",
+      "B": "clear",
+      "C": "weak",
+      "D": "obvious"
+    },
+    "answer": "C",
+    "explanation": "'Tenuous' means very weak or slight, especially in connection or argument. In the context of a connection between events, it indicates that the relationship is fragile or barely perceptible.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 25,
+    "question": "Which of the following is the closest antonym of 'profound'?",
+    "options": {
+      "A": "deep",
+      "B": "shallow",
+      "C": "intense",
+      "D": "significant"
+    },
+    "answer": "B",
+    "explanation": "'Profound' means having deep meaning, great depth, or significance. Its antonym is 'shallow', which lacks depth or seriousness. While 'intense' and 'significant' are related, they are not direct antonyms.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 26,
+    "question": "The new policy will ___________ significant changes to the organization's structure.",
+    "options": {
+      "A": "bring about",
+      "B": "bring out",
+      "C": "bring up",
+      "D": "bring off"
+    },
+    "answer": "A",
+    "explanation": "'Bring about' means to cause something to happen. In the context of introducing significant changes, 'bring about' is correct. 'Bring out' means to reveal or publish, 'bring up' means to mention, and 'bring off' means to succeed.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 27,
+    "question": "The committee decided to ___________ the controversial proposal until the next meeting.",
+    "options": {
+      "A": "put off",
+      "B": "put out",
+      "C": "put up",
+      "D": "put through"
+    },
+    "answer": "A",
+    "explanation": "'Put off' means to postpone or delay something. In the context of delaying a controversial proposal, 'put off' is correct. 'Put out' means to extinguish or inconvenience, 'put up' means to tolerate, and 'put through' means to connect.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 28,
+    "question": "The research project ___________ unexpected challenges that required immediate attention.",
+    "options": {
+      "A": "ran into",
+      "B": "ran over",
+      "C": "ran down",
+      "D": "ran out"
+    },
+    "answer": "A",
+    "explanation": "'Ran into' means to encounter or meet unexpectedly, often encountering difficulties. The project encountering unexpected challenges is correctly expressed with 'ran into'.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 29,
+    "question": "He decided to ___________ the responsibility for the project's failure, even though it wasn't entirely his fault.",
+    "options": {
+      "A": "take after",
+      "B": "take on",
+      "C": "take to",
+      "D": "take over"
+    },
+    "answer": "B",
+    "explanation": "'Take on' means to accept or assume a responsibility or duty. Here, 'take on the responsibility' means to accept it. 'Take after' means to resemble, 'take to' means to develop a liking for, and 'take over' means to assume control.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 30,
+    "question": "The manager insisted ___________ reviewing the report before submission.",
+    "options": {
+      "A": "to",
+      "B": "on",
+      "C": "for",
+      "D": "in"
+    },
+    "answer": "B",
+    "explanation": "The verb 'insist' is correctly followed by the preposition 'on' when it means to demand or require something. 'Insist on' requires the gerund (-ing) form of the verb. This is a standard collocation.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 31,
+    "question": "The government is responsible ___________ ensuring the safety of its citizens.",
+    "options": {
+      "A": "to",
+      "B": "for",
+      "C": "in",
+      "D": "with"
+    },
+    "answer": "B",
+    "explanation": "'Responsible for' is the correct prepositional phrase. When 'responsible' is followed by a verb or the action itself, 'for' is used. 'Responsible to' is used when referring to a person or authority.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 32,
+    "question": "The new policy is different ___________ the one implemented last year.",
+    "options": {
+      "A": "than",
+      "B": "from",
+      "C": "to",
+      "D": "with"
+    },
+    "answer": "B",
+    "explanation": "'Different from' is the standard prepositional construction in formal English, particularly in Nigerian and British academic contexts. While 'different to' is accepted in British English, 'different from' is more widely preferred in examinations.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 33,
+    "question": "She was accused ___________ falsifying the documents.",
+    "options": {
+      "A": "to",
+      "B": "for",
+      "C": "of",
+      "D": "with"
+    },
+    "answer": "C",
+    "explanation": "The verb 'accuse' takes the preposition 'of' to indicate the offense or wrongdoing. 'Accused of' is the standard collocation. 'Accused for' is sometimes incorrectly used.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 34,
+    "question": "The new technology is superior ___________ the older model in every aspect.",
+    "options": {
+      "A": "than",
+      "B": "to",
+      "C": "over",
+      "D": "from"
+    },
+    "answer": "B",
+    "explanation": "'Superior to' is the correct prepositional phrase. Unlike comparatives that take 'than', 'superior' takes 'to'. This is a common grammatical point tested in examinations.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 35,
+    "question": "Let's take a short break, ___________ we?",
+    "options": {
+      "A": "shall",
+      "B": "will",
+      "C": "should",
+      "D": "would"
+    },
+    "answer": "A",
+    "explanation": "For the imperative with 'Let's', the correct question tag is 'shall we?' This is a fixed construction. 'Will we?' is grammatically possible but not used in this context.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 36,
+    "question": "She hardly ever comes to class, ___________ she?",
+    "options": {
+      "A": "does",
+      "B": "doesn't",
+      "C": "did",
+      "D": "didn't"
+    },
+    "answer": "A",
+    "explanation": "'Hardly ever' is a negative expression, so the statement is negative in meaning. Therefore, the question tag should be positive. The main verb is 'comes', so the tag uses 'does'.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 37,
+    "question": "Neither of the applicants ___________ likely to succeed, ___________ they?",
+    "options": {
+      "A": "is, are",
+      "B": "are, are",
+      "C": "is, isn't",
+      "D": "are, aren't"
+    },
+    "answer": "A",
+    "explanation": "'Neither of' takes a singular verb ('is'). The tag should use 'are they?' (plural because 'applicants' is plural). Since the statement is negative, the tag is positive. This tests both agreement and tag formation.",
+    "subject": "English Language",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 38,
+    "question": "He seldom arrives on time, ___________ he?",
+    "options": {
+      "A": "doesn't",
+      "B": "does",
+      "C": "didn't",
+      "D": "did"
+    },
+    "answer": "B",
+    "explanation": "'Seldom' is a negative adverb, making the statement negative in meaning. Therefore, the question tag should be positive. 'He seldom arrives' is present tense, so 'does he?' is the correct tag.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 39,
+    "question": "In the sentence, 'The committee decided what to do next', the underlined phrase functions as:",
+    "options": {
+      "A": "noun clause",
+      "B": "adjectival clause",
+      "C": "adverbial clause",
+      "D": "noun phrase"
+    },
+    "answer": "A",
+    "explanation": "The phrase 'what to do next' is a noun clause functioning as the direct object of the verb 'decided'. It answers the question 'decided what?' and can be replaced by a single noun, such as 'the plan'.",
+    "subject": "English Language",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 40,
+    "question": "In the sentence, 'The book that I borrowed yesterday is on the table,' what does the relative clause 'that I borrowed yesterday' modify?",
+    "options": {
+      "A": "The verb 'is'",
+      "B": "The noun 'book'",
+      "C": "The noun 'table'",
+      "D": "The phrase 'on the table'"
+    },
+    "answer": "B",
+    "explanation": "The relative clause 'that I borrowed yesterday' gives information about the noun 'book'. It identifies which book is being referred to.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 41,
+    "question": "Identify the grammatical name of the underlined expression in the sentence:\n\n'She walked into the room, looking exhausted.'",
+    "options": {
+      "A": "Adjectival clause",
+      "B": "Adverbial clause",
+      "C": "Participial phrase",
+      "D": "Gerund phrase"
+    },
+    "answer": "C",
+    "explanation": "'Looking exhausted' is a participial phrase beginning with the present participle 'looking'. It is a non-finite construction that describes the subject while providing additional information about the circumstances of the action.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 42,
+    "question": "In the sentence, 'They considered him a genius', the word 'genius' functions as:",
+    "options": {
+      "A": "direct object",
+      "B": "object complement",
+      "C": "subject complement",
+      "D": "indirect object"
+    },
+    "answer": "B",
+    "explanation": "In this sentence, 'genius' is an object complement because it describes or renames the direct object 'him'. It completes the meaning of the verb 'considered' in relation to the object.",
+    "subject": "English Language",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 43,
+    "question": "In the sentence, 'The students who finished early were asked to help others', the relative clause is:",
+    "options": {
+      "A": "restrictive and identifies which students",
+      "B": "non-restrictive and provides extra information",
+      "C": "restrictive and provides extra information",
+      "D": "non-restrictive and identifies which students"
+    },
+    "answer": "A",
+    "explanation": "The relative clause 'who finished early' is restrictive (or defining) because it identifies which specific students were asked to help. Without it, the meaning would be incomplete. There are no commas, which confirms it is restrictive.",
+    "subject": "English Language",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 44,
+    "question": "In the sentence, 'She gave the book to him,' what is the grammatical function of 'him'?",
+    "options": {
+      "A": "Direct object",
+      "B": "Subject complement",
+      "C": "Object of a preposition",
+      "D": "Subject"
+    },
+    "answer": "C",
+    "explanation": "'Him' is the object of the preposition 'to', so it functions as the object of a preposition. The direct object of 'gave' is 'the book'.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 45,
+    "question": "Which word has the same vowel sound as the 'ee' in 'feet'?",
+    "options": {
+      "A": "hit",
+      "B": "heat",
+      "C": "height",
+      "D": "hate"
+    },
+    "answer": "B",
+    "explanation": "The vowel sound in 'feet' is /iː/ (the long 'ee' sound). 'Heat' has the same vowel sound /hiːt/. 'Hit' has the short /ɪ/ sound, 'height' has the /aɪ/ diphthong, and 'hate' has the /eɪ/ diphthong.",
+    "subject": "English Language",
+    "difficulty": "medium"
+  },
+  {
+    "id": 46,
+    "question": "In the word 'photography', the primary stress falls on which syllable?",
+    "options": {
+      "A": "first",
+      "B": "second",
+      "C": "third",
+      "D": "fourth"
+    },
+    "answer": "B",
+    "explanation": "The primary stress in 'photography' falls on the second syllable: pho-TOG-ra-phy. The stress pattern is /fəˈtɒɡrəfi/. The second syllable receives the strongest emphasis.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 47,
+    "question": "Which pair of words is a minimal pair?",
+    "options": {
+      "A": "ship / sheep",
+      "B": "ship / shopping",
+      "C": "ship / shipping",
+      "D": "ship / ships"
+    },
+    "answer": "A",
+    "explanation": "A minimal pair consists of two words that differ in only one phoneme while having different meanings. 'Ship' and 'sheep' differ only in their vowel phonemes: /ɪ/ and /iː/.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 48,
+    "question": "In the word 'unbelievable', how many syllables are there?",
+    "options": {
+      "A": "three",
+      "B": "four",
+      "C": "five",
+      "D": "six"
+    },
+    "answer": "C",
+    "explanation": "'Unbelievable' has five syllables: un-be-liev-a-ble (/ˌʌnbɪˈliːvəbəl/). The syllables are: un- (1), be- (2), liev- (3), a- (4), ble (5). Some may incorrectly count 'lievable' as one syllable.",
+    "subject": "English Language",
+    "difficulty": "hard"
+  },
+  {
+    "id": 49,
+    "question": "Which pair of words represents a minimal pair?",
+    "options": {
+      "A": "think / thing",
+      "B": "think / thank",
+      "C": "think / thin",
+      "D": "think / sink"
+    },
+    "answer": "A",
+    "explanation": "'Think' (/θɪŋk/) and 'thing' (/θɪŋ/) differ by one phoneme: the final /k/ in 'think' is absent in 'thing'. Therefore, they form a minimal pair.",
+    "subject": "English Language",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 50,
+    "question": "In the word 'academic', the primary stress falls on which syllable?",
+    "options": {
+      "A": "first",
+      "B": "second",
+      "C": "third",
+      "D": "fourth"
+    },
+    "answer": "C",
+    "explanation": "The primary stress in 'academic' falls on the third syllable: ac-a-DEM-ic (/ˌækəˈdɛmɪk/). The third syllable receives the strongest emphasis. Many candidates incorrectly stress the first or second syllable.",
+    "subject": "English Language",
+    "difficulty": "very hard"
+  }
+]

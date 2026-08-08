@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "question": "In what year was the University of Ilorin established as a university college affiliated with the University of Ibadan?",
+    "options": {
+      "A": "1975",
+      "B": "1976",
+      "C": "1977",
+      "D": "1978"
+    },
+    "answer": "A",
+    "explanation": "The University of Ilorin was established in August 1975 by the Federal Military Government and took off in October 1975 as a University College affiliated with the University of Ibadan. It became a full-fledged university in October 1977.",
+    "subject": "General Knowledge",
+    "difficulty": "medium"
+  },
+  {
+    "id": 2,
+    "question": "Who was the first Vice-Chancellor of the University of Ilorin after it became a full-fledged university?",
+    "options": {
+      "A": "Prof. Tekena Tamuno",
+      "B": "Prof. Oladipo Akinkugbe",
+      "C": "Prof. A.O. Adesola",
+      "D": "Prof. S.A. Toye"
+    },
+    "answer": "B",
+    "explanation": "Prof. Oladipo Akinkugbe was the Principal of the University College from December 1975 and became the first Vice-Chancellor when the university achieved full-fledged status in October 1977. He served until October 1978.",
+    "subject": "General Knowledge",
+    "difficulty": "medium"
+  },
+  {
+    "id": 3,
+    "question": "Who is the current Vice-Chancellor of the University of Ilorin?",
+    "options": {
+      "A": "Prof. Sulyman Age Abdulkareem",
+      "B": "Prof. AbdulGaniyu Ambali",
+      "C": "Prof. Is-Haq O. Oloyede",
+      "D": "Prof. Wahab Olasupo Egbewole"
+    },
+    "answer": "D",
+    "explanation": "Prof. Wahab Olasupo Egbewole, SAN, is the current Vice-Chancellor of the University of Ilorin. He succeeded Prof. Sulyman Age Abdulkareem in 2022.",
+    "subject": "General Knowledge",
+    "difficulty": "medium"
+  },
+  {
+    "id": 4,
+    "question": "The Northern and Southern protectorates of Nigeria were amalgamated to form the colony and protectorate of Nigeria in which year?",
+    "options": {
+      "A": "1900",
+      "B": "1914",
+      "C": "1946",
+      "D": "1960"
+    },
+    "answer": "B",
+    "explanation": "The Northern and Southern Nigeria Protectorates were amalgamated in 1914 by Lord Frederick Lugard to form the colony and protectorate of Nigeria. This act is considered the formal beginning of modern Nigeria.",
+    "subject": "General Knowledge",
+    "difficulty": "medium"
+  },
+  {
+    "id": 5,
+    "question": "Which Nigerian Prime Minister was assassinated during the first military coup of January 15, 1966?",
+    "options": {
+      "A": "Nnamdi Azikiwe",
+      "B": "Ahmadu Bello",
+      "C": "Abubakar Tafawa Balewa",
+      "D": "Obafemi Awolowo"
+    },
+    "answer": "C",
+    "explanation": "Prime Minister Abubakar Tafawa Balewa was assassinated on January 15, 1966, during Nigeria's first military coup. Also assassinated that day were Ahmadu Bello, Premier of Northern Nigeria, and Festus Okotie-Eboh, the Finance Minister.",
+    "subject": "General Knowledge",
+    "difficulty": "hard"
+  },
+  {
+    "id": 6,
+    "question": "The Nigerian Civil War (Biafran War) officially ended with the surrender of Biafran forces on which date?",
+    "options": {
+      "A": "January 15, 1970",
+      "B": "May 30, 1967",
+      "C": "January 8, 1970",
+      "D": "January 15, 1966"
+    },
+    "answer": "A",
+    "explanation": "The Nigerian Civil War ended on January 15, 1970, when the acting President of Biafra, Philip Effiong, surrendered to Nigerian forces. The war began after the declaration of Biafran independence on May 30, 1967.",
+    "subject": "General Knowledge",
+    "difficulty": "hard"
+  },
+  {
+    "id": 7,
+    "question": "Which of the following states is NOT a neighbour of Nigeria?",
+    "options": {
+      "A": "Benin Republic",
+      "B": "Chad",
+      "C": "Cameroon",
+      "D": "Mali"
+    },
+    "answer": "D",
+    "explanation": "Nigeria shares land borders with Benin Republic to the west, Niger to the north, Chad to the northeast (across Lake Chad), and Cameroon to the east. Mali does not share a border with Nigeria.",
+    "subject": "General Knowledge",
+    "difficulty": "medium"
+  },
+  {
+    "id": 8,
+    "question": "The capital city of Nigeria was moved from Lagos to Abuja in which year?",
+    "options": {
+      "A": "1976",
+      "B": "1986",
+      "C": "1991",
+      "D": "1993"
+    },
+    "answer": "C",
+    "explanation": "Abuja replaced Lagos as the capital city of Nigeria on December 12, 1991. The decision to move the capital was made in 1976, and construction of the new capital began shortly after.",
+    "subject": "General Knowledge",
+    "difficulty": "medium"
+  },
+  {
+    "id": 9,
+    "question": "Which Nigerian state is known as the \"Coal City State\"?",
+    "options": {
+      "A": "Kogi",
+      "B": "Ebonyi",
+      "C": "Enugu",
+      "D": "Nasarawa"
+    },
+    "answer": "C",
+    "explanation": "Enugu State is known as the \"Coal City State\" because of its historical significance as the center of Nigeria's coal mining industry. The name \"Enugu\" itself derives from the Igbo words \"Enu Ugwu\" meaning \"top of the hill.\"",
+    "subject": "General Knowledge",
+    "difficulty": "medium"
+  },
+  {
+    "id": 10,
+    "question": "What is the slogan of Kwara State, where the University of Ilorin is located?",
+    "options": {
+      "A": "Centre of Learning",
+      "B": "Land of Harmony",
+      "C": "State of Harmony",
+      "D": "The Confluence State"
+    },
+    "answer": "C",
+    "explanation": "Kwara State's official slogan is \"State of Harmony.\" Its capital is Ilorin, where the University of Ilorin is located. The \"Confluence State\" is Kogi, and \"Centre of Learning\" is Kaduna.",
+    "subject": "General Knowledge",
+    "difficulty": "hard"
+  },
+  {
+    "id": 11,
+    "question": "Which state is known as the \"Food Basket of the Nation\"?",
+    "options": {
+      "A": "Plateau",
+      "B": "Benue",
+      "C": "Niger",
+      "D": "Taraba"
+    },
+    "answer": "B",
+    "explanation": "Benue State is known as the \"Food Basket of the Nation\" due to its significant agricultural production, particularly of yams, rice, cassava, and other crops. Its capital is Makurdi.",
+    "subject": "General Knowledge",
+    "difficulty": "medium"
+  },
+  {
+    "id": 12,
+    "question": "Which of the following states is located in the North-Central geopolitical zone?",
+    "options": {
+      "A": "Kaduna",
+      "B": "Kano",
+      "C": "Nasarawa",
+      "D": "Rivers"
+    },
+    "answer": "C",
+    "explanation": "Nasarawa State is located in the North-Central geopolitical zone of Nigeria. Other states in this zone include Benue, Kogi, Kwara, Niger, Plateau, and the Federal Capital Territory.",
+    "subject": "General Knowledge",
+    "difficulty": "hard"
+  },
+  {
+    "id": 13,
+    "question": "The Itakpe iron ore mine, one of the largest in Nigeria, is located in which state?",
+    "options": {
+      "A": "Kogi",
+      "B": "Nasarawa",
+      "C": "Plateau",
+      "D": "Ogun"
+    },
+    "answer": "A",
+    "explanation": "The Itakpe iron ore mine, with an estimated 3 billion tons of iron ore reserves, is located in Kogi State. It supplies the Aladja and Ajaokuta steel plants.",
+    "subject": "General Knowledge",
+    "difficulty": "hard"
+  },
+  {
+    "id": 14,
+    "question": "Which Nigerian state has the slogan \"Home of Solid Minerals\"?",
+    "options": {
+      "A": "Niger",
+      "B": "Nasarawa",
+      "C": "Kaduna",
+      "D": "Kogi"
+    },
+    "answer": "B",
+    "explanation": "Nasarawa State is known as the \"Home of Solid Minerals.\" The state has abundant solid mineral deposits including lithium, tin, columbite, and other precious minerals.",
+    "subject": "General Knowledge",
+    "difficulty": "medium"
+  },
+  {
+    "id": 15,
+    "question": "Which of the following countries is NOT a member of ECOWAS?",
+    "options": {
+      "A": "Ghana",
+      "B": "Côte d'Ivoire",
+      "C": "Cameroon",
+      "D": "Senegal"
+    },
+    "answer": "C",
+    "explanation": "Cameroon is not a member of the Economic Community of West African States (ECOWAS). ECOWAS consists of 15 West African countries, including Nigeria, Ghana, Côte d'Ivoire, and Senegal. Cameroon is located in Central Africa.",
+    "subject": "General Knowledge",
+    "difficulty": "hard"
+  },
+  {
+    "id": 16,
+    "question": "Which mineral resource is found in abundance in Zamfara, Kebbi, Kaduna, and Osun States?",
+    "options": {
+      "A": "Coal",
+      "B": "Limestone",
+      "C": "Gold",
+      "D": "Bitumen"
+    },
+    "answer": "C",
+    "explanation": "Gold deposits occur in several Nigerian states, including Zamfara, Kebbi, Kaduna, Niger, Osun, and Kwara. Zamfara and Osun are particularly associated with gold mining.",
+    "subject": "General Knowledge",
+    "difficulty": "hard"
+  },
+  {
+    "id": 17,
+    "question": "Which Nigerian state is the largest in terms of land area?",
+    "options": {
+      "A": "Niger",
+      "B": "Borno",
+      "C": "Taraba",
+      "D": "Kaduna"
+    },
+    "answer": "A",
+    "explanation": "Niger State is the largest state in Nigeria by land area. While specific area statistics vary by source, Niger State consistently ranks as the largest.",
+    "subject": "General Knowledge",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 18,
+    "question": "The University of Ilorin started with 200 pioneer students in October 1976. Which of these was among the pioneer Faculties?",
+    "options": {
+      "A": "Faculty of Engineering",
+      "B": "Faculty of Education",
+      "C": "Faculty of Social Sciences",
+      "D": "Faculty of Law"
+    },
+    "answer": "B",
+    "explanation": "The University of Ilorin started with three Faculties: Arts, Education, and Science. The Faculty of Education had 108 of the 200 pioneer students.",
+    "subject": "General Knowledge",
+    "difficulty": "very hard"
+  },
+  {
+    "id": 19,
+    "question": "General Murtala Mohammed, who overthrew General Yakubu Gowon in a bloodless coup, was assassinated on his way to work in which year?",
+    "options": {
+      "A": "1975",
+      "B": "1976",
+      "C": "1977",
+      "D": "1979"
+    },
+    "answer": "B",
+    "explanation": "General Murtala Mohammed was assassinated on February 13, 1976, on his way to work. His deputy, Lieutenant-General Olusegun Obasanjo, then became Head of State.",
+    "subject": "General Knowledge",
+    "difficulty": "hard"
+  },
+  {
+    "id": 20,
+    "question": "The first military coup in Nigeria occurred on January 15, 1966. Who became the first Military Head of State following this coup?",
+    "options": {
+      "A": "General Yakubu Gowon",
+      "B": "General Johnson Aguiyi-Ironsi",
+      "C": "General Murtala Mohammed",
+      "D": "General Olusegun Obasanjo"
+    },
+    "answer": "B",
+    "explanation": "Following the January 15, 1966 coup, General Johnson Aguiyi-Ironsi became the Head of State and Supreme Commander of the Federal Republic. He was later assassinated in a counter-coup on July 29, 1966.",
+    "subject": "General Knowledge",
+    "difficulty": "hard"
+  }
+] 

@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Review · Ilorin Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #fbfcfd;
+      color: #0b1a2b;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3 {
+      font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #eef3f9;
+      margin: 0;
+      transition: border 0.3s;
+      width: 100%;
+    }
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid #d0dce8;
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1f2f40;
+      transition: all 0.2s;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      border-color: #8aa3c0;
+      background: rgba(0,0,0,0.02);
+    }
+    .theme-toggle i {
+      font-size: 1rem;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 14px 0;
+      transition: background 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
+      background: transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      padding: 8px 0;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #0b1a2b;
+      text-decoration: none;
+      transition: color 0.3s;
+      flex-shrink: 0;
+    }
+    .nav-brand i {
+      color: #2b6ed7;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      font-weight: 500;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1f2f40;
+      font-size: 0.9rem;
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: #0b1a2b;
+    }
+    .nav-links a:focus-visible {
+      outline: 2px solid #2b6ed7;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+    .nav-cta {
+      background: #0b1a2b;
+      color: white !important;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-block;
+    }
+    .nav-cta:hover,
+    .nav-cta:focus {
+      background: #1f3a5c;
+      color: white !important;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: #0b1a2b;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .hamburger:focus-visible {
+      outline: 2px solid #2b6ed7;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(4px);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .mobile-menu a {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #0b1a2b;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover,
+    .mobile-menu a:focus {
+      color: #2b6ed7;
+    }
+    .mobile-menu a:focus-visible {
+      outline: 2px solid #2b6ed7;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+    .mobile-menu .nav-cta-mobile {
+      background: #0b1a2b;
+      color: white !important;
+      padding: 10px 36px;
+      border-radius: 60px;
+      font-size: 1rem;
+    }
+    .mobile-menu .nav-cta-mobile:hover,
+    .mobile-menu .nav-cta-mobile:focus {
+      background: #1f3a5c;
+      color: white !important;
+    }
+    .close-menu {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: #0b1a2b;
+      cursor: pointer;
+      padding: 8px;
+      line-height: 1;
+    }
+    .close-menu:focus-visible {
+      outline: 2px solid #2b6ed7;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    .review-header {
+      padding: 100px 0 20px;
+    }
+    .review-header .badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #2b6ed7;
+      font-weight: 600;
+      display: inline-block;
+      background: rgba(43, 110, 215, 0.08);
+      padding: 4px 14px;
+      border-radius: 40px;
+      margin-bottom: 12px;
+    }
+    .review-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .review-header p {
+      font-size: 1.1rem;
+      color: #2a4058;
+      max-width: 600px;
+      margin-top: 8px;
+    }
+    .review-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 20px 0 30px;
+    }
+    .review-stat {
+      background: white;
+      border-radius: 16px;
+      padding: 16px 20px;
+      border: 1px solid #eaf0f7;
+      text-align: center;
+      transition: background 0.3s, border 0.3s;
+    }
+    .review-stat .value {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #0b1a2b;
+    }
+    .review-stat .label {
+      font-size: 0.8rem;
+      color: #3d5a78;
+      margin-top: 4px;
+    }
+    .review-stat .value.correct {
+      color: #5cb85c;
+    }
+    .review-stat .value.wrong {
+      color: #d9534f;
+    }
+    .review-stat .value.unanswered {
+      color: #f0ad4e;
+    }
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 30px;
+      padding-bottom: 40px;
+    }
+    .review-nav-sidebar {
+      background: white;
+      border-radius: 28px;
+      padding: 24px 20px;
+      border: 1px solid #eaf0f7;
+      transition: background 0.3s, border 0.3s;
+      height: fit-content;
+      position: sticky;
+      top: 90px;
+    }
+    .review-nav-sidebar h3 {
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      color: #2a4058;
+      font-weight: 600;
+    }
+    .review-dot-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .review-dot {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+    .review-dot.correct {
+      background: #5cb85c;
+      color: white;
+    }
+    .review-dot.wrong {
+      background: #d9534f;
+      color: white;
+    }
+    .review-dot.unanswered {
+      background: #eef3f9;
+      color: #3d5a78;
+    }
+    .review-dot.current {
+      outline: 2px solid #2b6ed7;
+      outline-offset: 2px;
+    }
+    .review-dot.correct.current {
+      outline-color: #5cb85c;
+    }
+    .review-dot.wrong.current {
+      outline-color: #d9534f;
+    }
+    .review-dot:hover {
+      transform: scale(1.05);
+    }
+    .review-dot:focus-visible {
+      outline: 2px solid #2b6ed7;
+      outline-offset: 2px;
+    }
+    .review-nav-sidebar .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 0.75rem;
+      color: #3d5a78;
+    }
+    .review-nav-sidebar .legend span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .review-nav-sidebar .legend .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .review-nav-sidebar .legend .dot.correct-dot {
+      background: #5cb85c;
+    }
+    .review-nav-sidebar .legend .dot.wrong-dot {
+      background: #d9534f;
+    }
+    .review-nav-sidebar .legend .dot.unanswered-dot {
+      background: #eef3f9;
+      border: 1px solid #d0dce8;
+    }
+    .review-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 28px;
+      border: 1px solid #eaf0f7;
+      transition: background 0.3s, border 0.3s;
+      margin-bottom: 20px;
+    }
+    .review-card .r-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #3d5a78;
+      margin-bottom: 12px;
+      font-weight: 500;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .review-card .r-meta .status-badge {
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .review-card .r-meta .status-badge.correct {
+      background: #d4edda;
+      color: #155724;
+    }
+    .review-card .r-meta .status-badge.wrong {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .review-card .r-meta .status-badge.unanswered {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .review-card .r-question {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #0b1a2b;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .review-card .r-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .review-card .r-option {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid #eaf0f7;
+      font-size: 0.95rem;
+      color: #1a3046;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.3s, border 0.3s;
+    }
+    .review-card .r-option .opt-label {
+      font-weight: 600;
+      color: #6f8aa8;
+      min-width: 24px;
+    }
+    .review-card .r-option.correct-answer {
+      background: #d4edda;
+      border-color: #5cb85c;
+    }
+    .review-card .r-option.correct-answer .opt-label {
+      color: #155724;
+    }
+    .review-card .r-option.wrong-answer {
+      background: #f8d7da;
+      border-color: #d9534f;
+    }
+    .review-card .r-option.wrong-answer .opt-label {
+      color: #721c24;
+    }
+    .review-card .r-option.unanswered-option {
+      background: #fff3cd;
+      border-color: #f0ad4e;
+    }
+    .review-card .r-option.unanswered-option .opt-label {
+      color: #856404;
+    }
+    .review-card .r-option .status-icon {
+      margin-left: auto;
+    }
+    .review-card .r-explanation {
+      background: #f5f8fc;
+      border-radius: 12px;
+      padding: 16px 18px;
+      border-left: 3px solid #2b6ed7;
+      margin-top: 4px;
+      transition: background 0.3s;
+    }
+    .review-card .r-explanation .expl-label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #2b6ed7;
+      margin-bottom: 4px;
+    }
+    .review-card .r-explanation p {
+      font-size: 0.95rem;
+      color: #1a3046;
+      line-height: 1.6;
+    }
+    .review-nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      margin-bottom: 30px;
+    }
+    .review-nav-buttons .nav-group {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-nav {
+      background: transparent;
+      border: 1px solid #d0dce8;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      color: #1f2f40;
+      cursor: pointer;
+      transition: border 0.2s, background 0.1s;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-nav:hover {
+      border-color: #8aa3c0;
+      background: rgba(0,0,0,0.01);
+    }
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-nav:focus-visible {
+      outline: 2px solid #2b6ed7;
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: #0b1a2b;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+    }
+    .btn-primary i {
+      font-size: 0.9rem;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background: #1f3a5c;
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid #2b6ed7;
+      outline-offset: 3px;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid #d0dce8;
+      padding: 12px 32px;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #1f2f40;
+      cursor: pointer;
+      transition: border 0.2s, background 0.1s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+      border-color: #8aa3c0;
+      background: rgba(0,0,0,0.01);
+    }
+    .btn-secondary:focus-visible {
+      outline: 2px solid #2b6ed7;
+      outline-offset: 3px;
+    }
+    .btn-primary.filter-btn {
+      background: #2b6ed7;
+      font-size: 0.9rem;
+      padding: 10px 24px;
+    }
+    .btn-primary.filter-btn:hover,
+    .btn-primary.filter-btn:focus {
+      background: #3f82e8;
+    }
+    .btn-primary.filter-btn.active {
+      background: #5cb85c;
+    }
+    .btn-primary.filter-btn.active:hover,
+    .btn-primary.filter-btn.active:focus {
+      background: #4cae4c;
+    }
+    .review-footer {
+      padding: 20px 0 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .empty-state {
+      padding: 80px 0;
+      text-align: center;
+    }
+    .empty-state .icon {
+      font-size: 4rem;
+      color: #d0dce8;
+      margin-bottom: 20px;
+    }
+    .empty-state h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .empty-state p {
+      color: #3d5a78;
+      margin-bottom: 28px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 8px 0;
+    }
+    .filter-bar .filter-label {
+      font-size: 0.85rem;
+      color: #3d5a78;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      margin-right: 4px;
+    }
+    footer {
+      padding: 28px 0 20px;
+      background: #f8fafd;
+      transition: background 0.3s, border 0.3s;
+      margin-top: auto;
+      width: 100%;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+    .footer-brand {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #0b1a2b;
+    }
+    .footer-credit {
+      font-size: 0.75rem;
+      color: #6d8aa8;
+      text-align: center;
+      width: 100%;
+      margin-top: 8px;
+    }
+    body.dark {
+      background: #0d1824;
+      color: #e8edf4;
+    }
+    body.dark hr {
+      border-color: #1f3850;
+    }
+    body.dark .navbar.scrolled {
+      background: rgba(13, 24, 36, 0.88);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    body.dark .nav-brand {
+      color: #e8edf4;
+    }
+    body.dark .nav-links a {
+      color: #b8ccf0;
+    }
+    body.dark .nav-links a:hover,
+    body.dark .nav-links a:focus {
+      color: #ffffff;
+    }
+    body.dark .nav-cta {
+      background: #2b6ed7;
+      color: white !important;
+    }
+    body.dark .nav-cta:hover,
+    body.dark .nav-cta:focus {
+      background: #3f82e8;
+    }
+    body.dark .hamburger {
+      color: #e8edf4;
+    }
+    body.dark .mobile-menu {
+      background: rgba(13, 24, 36, 0.97);
+    }
+    body.dark .mobile-menu a {
+      color: #e8edf4;
+    }
+    body.dark .mobile-menu a:hover,
+    body.dark .mobile-menu a:focus {
+      color: #6a9df5;
+    }
+    body.dark .mobile-menu .nav-cta-mobile {
+      background: #2b6ed7;
+    }
+    body.dark .mobile-menu .nav-cta-mobile:hover,
+    body.dark .mobile-menu .nav-cta-mobile:focus {
+      background: #3f82e8;
+    }
+    body.dark .close-menu {
+      color: #e8edf4;
+    }
+    body.dark .review-header p {
+      color: #b0c8e8;
+    }
+    body.dark .review-stat {
+      background: #152433;
+      border-color: #1f3850;
+    }
+    body.dark .review-stat .value {
+      color: #e8edf4;
+    }
+    body.dark .review-stat .label {
+      color: #99b8e0;
+    }
+    body.dark .review-nav-sidebar {
+      background: #152433;
+      border-color: #1f3850;
+    }
+    body.dark .review-nav-sidebar h3 {
+      color: #b0c8e8;
+    }
+    body.dark .review-dot.unanswered {
+      background: #1b2c3f;
+      color: #8aacd0;
+    }
+    body.dark .review-dot.correct {
+      background: #2d6d2d;
+    }
+    body.dark .review-dot.wrong {
+      background: #6d2a2a;
+    }
+    body.dark .review-dot.current {
+      outline-color: #6a9df5;
+    }
+    body.dark .review-nav-sidebar .legend {
+      color: #8aacd0;
+    }
+    body.dark .review-nav-sidebar .legend .dot.unanswered-dot {
+      background: #1b2c3f;
+      border-color: #3a5776;
+    }
+    body.dark .review-card {
+      background: #152433;
+      border-color: #1f3850;
+    }
+    body.dark .review-card .r-meta {
+      color: #99b8e0;
+    }
+    body.dark .review-card .r-meta .status-badge.correct {
+      background: #1a3a1a;
+      color: #7dbf7d;
+    }
+    body.dark .review-card .r-meta .status-badge.wrong {
+      background: #3a1a1a;
+      color: #d97a7a;
+    }
+    body.dark .review-card .r-meta .status-badge.unanswered {
+      background: #3a3a1a;
+      color: #d4c47a;
+    }
+    body.dark .review-card .r-question {
+      color: #e8edf4;
+    }
+    body.dark .review-card .r-option {
+      border-color: #1f3850;
+      color: #d0def0;
+    }
+    body.dark .review-card .r-option .opt-label {
+      color: #7a9bc8;
+    }
+    body.dark .review-card .r-option.correct-answer {
+      background: #1a3a1a;
+      border-color: #2d6d2d;
+    }
+    body.dark .review-card .r-option.correct-answer .opt-label {
+      color: #7dbf7d;
+    }
+    body.dark .review-card .r-option.wrong-answer {
+      background: #3a1a1a;
+      border-color: #6d2a2a;
+    }
+    body.dark .review-card .r-option.wrong-answer .opt-label {
+      color: #d97a7a;
+    }
+    body.dark .review-card .r-option.unanswered-option {
+      background: #3a3a1a;
+      border-color: #6d6a2a;
+    }
+    body.dark .review-card .r-option.unanswered-option .opt-label {
+      color: #d4c47a;
+    }
+    body.dark .review-card .r-explanation {
+      background: #1b2c3f;
+    }
+    body.dark .review-card .r-explanation .expl-label {
+      color: #6a9df5;
+    }
+    body.dark .review-card .r-explanation p {
+      color: #c8daf0;
+    }
+    body.dark .btn-nav {
+      border-color: #3a5776;
+      color: #c8daf0;
+    }
+    body.dark .btn-nav:hover {
+      border-color: #6a8db0;
+      background: rgba(255,255,255,0.03);
+    }
+    body.dark .btn-nav:disabled {
+      opacity: 0.3;
+    }
+    body.dark .btn-secondary {
+      border-color: #3a5776;
+      color: #c8daf0;
+    }
+    body.dark .btn-secondary:hover,
+    body.dark .btn-secondary:focus {
+      border-color: #6a8db0;
+      background: rgba(255,255,255,0.03);
+    }
+    body.dark .btn-primary {
+      background: #2b6ed7;
+    }
+    body.dark .btn-primary:hover,
+    body.dark .btn-primary:focus {
+      background: #3f82e8;
+    }
+    body.dark .btn-primary.filter-btn {
+      background: #2b6ed7;
+    }
+    body.dark .btn-primary.filter-btn.active {
+      background: #2d6d2d;
+    }
+    body.dark .btn-primary.filter-btn.active:hover,
+    body.dark .btn-primary.filter-btn.active:focus {
+      background: #3a8a3a;
+    }
+    body.dark .filter-bar .filter-label {
+      color: #99b8e0;
+    }
+    body.dark .empty-state .icon {
+      color: #2a4058;
+    }
+    body.dark .empty-state p {
+      color: #99b8e0;
+    }
+    body.dark footer {
+      background: #0a1420;
+    }
+    body.dark .footer-brand {
+      color: #e8edf4;
+    }
+    body.dark .footer-credit {
+      color: #5a7a9a;
+    }
+    body.dark .theme-toggle {
+      border-color: #3a5776;
+      color: #c8daf0;
+    }
+    body.dark .theme-toggle:hover {
+      border-color: #6a8db0;
+      background: rgba(255,255,255,0.05);
+    }
+    .loading-spinner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      font-size: 1.2rem;
+      color: #2a4058;
+    }
+    .loading-spinner i {
+      margin-right: 12px;
+      font-size: 1.5rem;
+      color: #2b6ed7;
+    }
+    .question-counter {
+      font-size: 0.9rem;
+      color: #3d5a78;
+      font-weight: 500;
+    }
+    body.dark .question-counter {
+      color: #99b8e0;
+    }
+    .review-card.hidden-filter {
+      display: none;
+    }
+    @media (max-width: 1024px) {
+      .review-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .review-nav-sidebar {
+        position: static;
+        order: 2;
+      }
+      .review-cards {
+        order: 1;
+      }
+      .review-nav-sidebar .review-dot-grid {
+        grid-template-columns: repeat(8, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: block;
+      }
+      .nav-right {
+        gap: 8px;
+      }
+      .theme-toggle span {
+        display: none;
+      }
+      .theme-toggle {
+        padding: 6px 12px;
+      }
+      .review-header {
+        padding: 80px 0 16px;
+      }
+      .review-header h1 {
+        font-size: 2.2rem;
+      }
+      .review-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .review-stat {
+        padding: 12px 16px;
+      }
+      .review-stat .value {
+        font-size: 1.4rem;
+      }
+      .review-grid {
+        gap: 20px;
+      }
+      .review-card {
+        padding: 20px 16px;
+      }
+      .review-card .r-question {
+        font-size: 1.05rem;
+      }
+      .review-card .r-option {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+      }
+      .review-nav-sidebar {
+        padding: 18px 14px;
+      }
+      .review-nav-sidebar .review-dot-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .review-dot {
+        font-size: 0.65rem;
+        border-radius: 6px;
+        min-height: 32px;
+      }
+      .review-nav-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .review-nav-buttons .nav-group {
+        justify-content: space-between;
+      }
+      .btn-nav {
+        padding: 6px 16px;
+        font-size: 0.85rem;
+      }
+      .review-footer {
+        padding: 10px 0 30px;
+      }
+      .review-footer .btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
+      .container {
+        padding: 0 16px;
+      }
+      .footer-grid {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .nav-brand {
+        font-size: 1.1rem;
+      }
+      .nav-brand i {
+        font-size: 1rem;
+      }
+      .mobile-menu a {
+        font-size: 1.3rem;
+      }
+      .filter-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .filter-bar .filter-label {
+        width: 100%;
+        margin-bottom: 4px;
+      }
+      .btn-primary.filter-btn {
+        font-size: 0.8rem;
+        padding: 8px 16px;
+      }
+    }
+    @media (max-width: 480px) {
+      .review-header h1 {
+        font-size: 1.8rem;
+      }
+      .review-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .review-stat .value {
+        font-size: 1.2rem;
+      }
+      .review-stat .label {
+        font-size: 0.7rem;
+      }
+      .review-card .r-question {
+        font-size: 0.95rem;
+      }
+      .review-card .r-option {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+        border-radius: 8px;
+      }
+      .review-card .r-option .opt-label {
+        min-width: 20px;
+        font-size: 0.85rem;
+      }
+      .review-card .r-explanation {
+        padding: 12px 14px;
+      }
+      .review-card .r-explanation p {
+        font-size: 0.9rem;
+      }
+      .review-nav-sidebar .review-dot-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+      }
+      .review-dot {
+        min-height: 28px;
+        font-size: 0.6rem;
+        border-radius: 5px;
+      }
+      .btn-nav {
+        padding: 5px 12px;
+        font-size: 0.8rem;
+      }
+      .btn-primary {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+      .empty-state h2 {
+        font-size: 1.6rem;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <button class="close-menu" id="closeMobileMenu" aria-label="Close menu"><i class="fas fa-xmark"></i></button>
+    <a href="index.html">Home</a>
+    <a href="guide.html">Guide</a>
+    <a href="exam.html">CBT</a>
+    <a href="result.html">Results</a>
+    <a href="review.html" class="active">Review</a>
+  </div>
+
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-brand" aria-label="Ilorin Prep home"><i class="fas fa-graduation-cap"></i> Ilorin Prep</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="guide.html">Guide</a></li>
+        <li><a href="exam.html">CBT</a></li>
+        <li><a href="result.html">Results</a></li>
+        <li><a href="review.html" class="nav-cta">Review</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fas fa-moon" id="themeIcon"></i> <span id="themeLabel">Dark</span>
+        </button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="review-header" id="reviewHeader">
+      <div class="container">
+        <div class="badge"><i class="fas fa-pencil-alt" style="margin-right:6px;"></i> REVIEW</div>
+        <h1>Review Your Answers</h1>
+        <p>Go through each question, see your response, and learn from the explanations.</p>
+      </div>
+    </section>
+
+    <section id="reviewContent">
+      <div class="container">
+        <div id="loadingState" class="loading-spinner">
+          <i class="fas fa-spinner fa-spin"></i> Loading your review...
+        </div>
+        <div id="reviewDisplay" style="display:none;"></div>
+        <div id="emptyState" style="display:none;" class="empty-state">
+          <div class="icon"><i class="fas fa-file-alt"></i></div>
+          <h2>No exam data found</h2>
+          <p>Complete a practice exam first, then come back here to review your answers.</p>
+          <a href="guide.html" class="btn-primary"><i class="fas fa-play"></i> Start Practice</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <hr>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand"><i class="fas fa-graduation-cap" style="margin-right:6px;"></i>Ilorin Prep</div>
+      <div class="footer-credit">Designed &amp; built by Zenith Web</div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    (function() {
+      'use strict';
+
+      let reviewData = null;
+      let currentIndex = 0;
+      let gsapReady = false;
+      let animationsInitialized = false;
+      let currentFilter = 'all'; // 'all', 'unanswered', 'answers'
+
+      const subjectNames = {
+        english: 'English Language',
+        mathematics: 'Mathematics',
+        general_knowledge: 'General Knowledge'
+      };
+
+      function initGSAP() {
+        if (typeof gsap !== 'undefined') {
+          gsapReady = true;
+          return true;
+        }
+        return false;
+      }
+
+      function initAnimations() {
+        if (animationsInitialized || !gsapReady) return;
+        animationsInitialized = true;
+
+        const mm = gsap.matchMedia();
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+          gsap.from('.navbar', { opacity: 0, y: -20, duration: 0.5, ease: 'power2.out' });
+          gsap.from('.review-header', { opacity: 0, y: 20, duration: 0.6, delay: 0.2, ease: 'power2.out' });
+          gsap.from('.review-stats', { opacity: 0, y: 15, duration: 0.5, delay: 0.3, ease: 'power2.out' });
+          gsap.from('.review-card:not(.hidden-filter)', {
+            opacity: 0,
+            y: 20,
+            stagger: 0.08,
+            duration: 0.5,
+            delay: 0.4,
+            ease: 'power2.out'
+          });
+          gsap.from('.review-nav-sidebar', { opacity: 0, x: 20, duration: 0.6, delay: 0.5, ease: 'power2.out' });
+          gsap.from('.review-nav-buttons', { opacity: 0, y: 15, duration: 0.5, delay: 0.6, ease: 'power2.out' });
+        });
+      }
+
+      // Mobile menu handlers
+      const hamburger = document.getElementById('hamburgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const closeMobile = document.getElementById('closeMobileMenu');
+
+      function openMenu() {
+        mobileMenu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        hamburger.setAttribute('aria-expanded', 'true');
+        hamburger.setAttribute('aria-label', 'Close menu');
+        closeMobile.focus();
+      }
+
+      function closeMenu() {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-label', 'Toggle menu');
+        hamburger.focus();
+      }
+
+      function toggleMenu() {
+        if (mobileMenu.classList.contains('open')) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      }
+
+      if (hamburger) {
+        hamburger.addEventListener('click', toggleMenu);
+        hamburger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleMenu();
+          }
+        });
+      }
+
+      if (closeMobile) {
+        closeMobile.addEventListener('click', closeMenu);
+        closeMobile.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            closeMenu();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('open')) {
+          closeMenu();
+        }
+      });
+
+      if (mobileMenu) {
+        mobileMenu.addEventListener('click', (e) => {
+          if (e.target === mobileMenu) {
+            closeMenu();
+          }
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', closeMenu);
+        });
+      }
+
+      // Navbar scroll effect
+      const navbar = document.getElementById('navbar');
+      let scrollTimeout;
+
+      window.addEventListener('scroll', () => {
+        if (scrollTimeout) return;
+        scrollTimeout = requestAnimationFrame(() => {
+          if (window.scrollY > 20) {
+            navbar.classList.add('scrolled');
+          } else {
+            navbar.classList.remove('scrolled');
+          }
+          scrollTimeout = null;
+        });
+      }, { passive: true });
+
+      // Theme toggle
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function setTheme(dark) {
+        if (dark) {
+          document.body.classList.add('dark');
+          themeIcon.className = 'fas fa-sun';
+          themeLabel.textContent = 'Light';
+          localStorage.setItem('ilorin-prep-theme', 'dark');
+        } else {
+          document.body.classList.remove('dark');
+          themeIcon.className = 'fas fa-moon';
+          themeLabel.textContent = 'Dark';
+          localStorage.setItem('ilorin-prep-theme', 'light');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('ilorin-prep-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      if (savedTheme === 'dark') {
+        setTheme(true);
+      } else if (savedTheme === 'light') {
+        setTheme(false);
+      } else if (prefersDark) {
+        setTheme(true);
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const isDark = document.body.classList.contains('dark');
+          setTheme(!isDark);
+        });
+      }
+
+      function getQuestionKey(question) {
+        return `${question._subjectKey || question.subject || 'general'}_${question.id}`;
+      }
+
+      function getStatus(result) {
+        if (result.selected === null) return 'unanswered';
+        return result.isCorrect ? 'correct' : 'wrong';
+      }
+
+      function applyFilter(filter) {
+        currentFilter = filter;
+        const cards = document.querySelectorAll('.review-card');
+        const filterBtn = document.querySelector('.filter-btn');
+        
+        cards.forEach(card => {
+          const status = card.dataset.status;
+          if (filter === 'all') {
+            card.classList.remove('hidden-filter');
+          } else if (filter === 'unanswered') {
+            if (status === 'unanswered') {
+              card.classList.remove('hidden-filter');
+            } else {
+              card.classList.add('hidden-filter');
+            }
+          } else if (filter === 'answers') {
+            if (status === 'correct' || status === 'wrong') {
+              card.classList.remove('hidden-filter');
+            } else {
+              card.classList.add('hidden-filter');
+            }
+          }
+        });
+
+        // Update button state
+        if (filterBtn) {
+          if (filter === 'all') {
+            filterBtn.innerHTML = '<i class="fas fa-filter"></i> Filter';
+            filterBtn.classList.remove('active');
+          } else {
+            const label = filter === 'unanswered' ? 'Unanswered' : 'Answers';
+            filterBtn.innerHTML = `<i class="fas fa-filter"></i> ${label} (${filter === 'unanswered' ? document.querySelectorAll('.review-card:not(.hidden-filter)').length : document.querySelectorAll('.review-card:not(.hidden-filter)').length})`;
+            filterBtn.classList.add('active');
+          }
+        }
+
+        // Update current index to first visible card
+        const visibleCards = document.querySelectorAll('.review-card:not(.hidden-filter)');
+        if (visibleCards.length > 0) {
+          const firstVisibleIndex = parseInt(visibleCards[0].dataset.index);
+          if (!isNaN(firstVisibleIndex)) {
+            currentIndex = firstVisibleIndex;
+            updateNavButtons();
+            updateDots();
+          }
+        }
+      }
+
+      function updateNavButtons() {
+        const visibleCards = document.querySelectorAll('.review-card:not(.hidden-filter)');
+        const currentCard = document.querySelector(`.review-card[data-index="${currentIndex}"]`);
+        const isVisible = currentCard && !currentCard.classList.contains('hidden-filter');
+        
+        if (!isVisible && visibleCards.length > 0) {
+          const firstVisibleIndex = parseInt(visibleCards[0].dataset.index);
+          if (!isNaN(firstVisibleIndex)) {
+            currentIndex = firstVisibleIndex;
+          }
+        }
+
+        const total = visibleCards.length;
+        let visibleIndex = 0;
+        visibleCards.forEach((card, idx) => {
+          if (parseInt(card.dataset.index) === currentIndex) {
+            visibleIndex = idx;
+          }
+        });
+
+        const prevBtn = document.getElementById('prevReviewBtn');
+        const nextBtn = document.getElementById('nextReviewBtn');
+        const counter = document.querySelector('.question-counter');
+
+        if (prevBtn) prevBtn.disabled = visibleIndex === 0;
+        if (nextBtn) nextBtn.disabled = visibleIndex === total - 1;
+        if (counter) counter.textContent = `Question ${currentIndex + 1} of ${reviewData.results.length}`;
+      }
+
+      function updateDots() {
+        document.querySelectorAll('.review-dot').forEach(dot => {
+          const idx = parseInt(dot.dataset.index);
+          dot.classList.toggle('current', idx === currentIndex);
+        });
+      }
+
+      function renderReview() {
+        const container = document.getElementById('reviewDisplay');
+        const { results } = reviewData;
+
+        let correct = 0,
+          wrong = 0,
+          unanswered = 0;
+        results.forEach(r => {
+          const status = getStatus(r);
+          if (status === 'correct') correct++;
+          else if (status === 'wrong') wrong++;
+          else unanswered++;
+        });
+
+        const total = results.length;
+
+        let html = `
+          <div class="review-stats" id="reviewStats">
+            <div class="review-stat">
+              <div class="value">${total}</div>
+              <div class="label">Total Questions</div>
+            </div>
+            <div class="review-stat">
+              <div class="value correct">${correct}</div>
+              <div class="label">Correct</div>
+            </div>
+            <div class="review-stat">
+              <div class="value wrong">${wrong}</div>
+              <div class="label">Wrong</div>
+            </div>
+            <div class="review-stat">
+              <div class="value unanswered">${unanswered}</div>
+              <div class="label">Unanswered</div>
+            </div>
+          </div>
+        `;
+
+        // Filter bar
+        html += `
+          <div class="filter-bar">
+            <span class="filter-label"><i class="fas fa-sliders-h"></i> Filter:</span>
+            <button class="btn-primary filter-btn" id="filterToggle">
+              <i class="fas fa-filter"></i> Filter
+            </button>
+            <button class="btn-primary filter-btn" id="filterUnanswered" ${unanswered === 0 ? 'disabled' : ''}>
+              <i class="fas fa-eye"></i> View Unanswered (${unanswered})
+            </button>
+            <button class="btn-primary filter-btn" id="filterAnswers" ${(correct + wrong) === 0 ? 'disabled' : ''}>
+              <i class="fas fa-check-double"></i> Answers & Explanations (${correct + wrong})
+            </button>
+            <button class="btn-primary filter-btn" id="showAll">
+              <i class="fas fa-list"></i> Show All
+            </button>
+          </div>
+        `;
+
+        html += `<div class="review-grid">`;
+        html += `<div class="review-cards" id="reviewCards">`;
+
+        // Render all cards
+        results.forEach((result, idx) => {
+          const q = result.question;
+          const status = getStatus(result);
+          const labels = ['A', 'B', 'C', 'D'];
+
+          let statusLabel = 'Correct';
+          let statusClass = 'correct';
+          if (status === 'wrong') { statusLabel = 'Wrong';
+            statusClass = 'wrong'; } else if (status === 'unanswered') { statusLabel = 'Unanswered';
+            statusClass = 'unanswered'; }
+
+          html += `
+            <div class="review-card" data-index="${idx}" data-status="${status}" id="reviewCard${idx}">
+              <div class="r-meta">
+                <span><strong>Question ${idx + 1}</strong> · ${q.subject || 'General'} · ${q.difficulty || 'medium'}</span>
+                <span class="status-badge ${statusClass}"><i class="fas ${status === 'correct' ? 'fa-check-circle' : status === 'wrong' ? 'fa-times-circle' : 'fa-minus-circle'}"></i> ${statusLabel}</span>
+              </div>
+              <div class="r-question">${q.question}</div>
+              <div class="r-options">
+          `;
+
+          labels.forEach(label => {
+            const optionText = q.options[label] || '';
+            let optionClass = '';
+            let iconHtml = '';
+
+            if (label === q.answer) {
+              optionClass = 'correct-answer';
+              iconHtml = '<span class="status-icon"><i class="fas fa-check-circle" style="color:#5cb85c;"></i></span>';
+            }
+
+            if (result.selected === label && label !== q.answer) {
+              optionClass = 'wrong-answer';
+              iconHtml = '<span class="status-icon"><i class="fas fa-times-circle" style="color:#d9534f;"></i></span>';
+            }
+
+            if (status === 'unanswered' && label === q.answer) {
+              optionClass = 'unanswered-option';
+              iconHtml = '<span class="status-icon"><i class="fas fa-info-circle" style="color:#f0ad4e;"></i></span>';
+            }
+
+            if (result.selected === label && label === q.answer) {
+              iconHtml = '<span class="status-icon"><i class="fas fa-check-circle" style="color:#5cb85c;"></i></span>';
+            }
+
+            html += `
+              <div class="r-option ${optionClass}">
+                <span class="opt-label">${label}</span>
+                <span>${optionText}</span>
+                ${iconHtml}
+              </div>
+            `;
+          });
+
+          html += `
+              </div>
+              <div class="r-explanation">
+                <div class="expl-label"><i class="fas fa-lightbulb"></i> Explanation</div>
+                <p>${result.explanation || 'No explanation provided.'}</p>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          </div>
+          <div class="review-nav-sidebar" id="reviewSidebar">
+            <h3>Jump to Question</h3>
+            <div class="review-dot-grid" id="reviewDotGrid">
+        `;
+
+        results.forEach((result, idx) => {
+          const status = getStatus(result);
+          const isCurrent = idx === currentIndex;
+          html += `
+            <button class="review-dot ${status} ${isCurrent ? 'current' : ''}" data-index="${idx}">
+              ${idx + 1}
+            </button>
+          `;
+        });
+
+        html += `
+            </div>
+            <div class="legend">
+              <span><span class="dot correct-dot"></span> Correct</span>
+              <span><span class="dot wrong-dot"></span> Wrong</span>
+              <span><span class="dot unanswered-dot"></span> Unanswered</span>
+            </div>
+          </div>
+        </div>
+        `;
+
+        // Navigation buttons
+        html += `
+          <div class="review-nav-buttons" id="reviewNavButtons">
+            <div class="nav-group">
+              <button class="btn-nav" id="prevReviewBtn" disabled>
+                <i class="fas fa-chevron-left"></i> Previous
+              </button>
+              <button class="btn-nav" id="nextReviewBtn" disabled>
+                Next <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+            <div class="question-counter">Question ${currentIndex + 1} of ${results.length}</div>
+          </div>
+        `;
+
+        html += `
+          <div class="review-footer">
+            <a href="result.html" class="btn-primary"><i class="fas fa-arrow-left"></i> Back to Results</a>
+          </div>
+        `;
+
+        container.innerHTML = html;
+        container.style.display = 'block';
+        document.getElementById('loadingState').style.display = 'none';
+
+        // Filter logic
+        let filterActive = false;
+
+        document.getElementById('filterUnanswered').addEventListener('click', function() {
+          if (unanswered === 0) return;
+          applyFilter('unanswered');
+          filterActive = true;
+          // Scroll to first unanswered card
+          const firstUnanswered = document.querySelector('.review-card:not(.hidden-filter)');
+          if (firstUnanswered) {
+            firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+
+        document.getElementById('filterAnswers').addEventListener('click', function() {
+          if (correct + wrong === 0) return;
+          applyFilter('answers');
+          filterActive = true;
+          const firstAnswer = document.querySelector('.review-card:not(.hidden-filter)');
+          if (firstAnswer) {
+            firstAnswer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+
+        document.getElementById('showAll').addEventListener('click', function() {
+          applyFilter('all');
+          filterActive = false;
+        });
+
+        // Dots navigation
+        document.querySelectorAll('.review-dot').forEach(dot => {
+          dot.addEventListener('click', function() {
+            const idx = parseInt(this.dataset.index);
+            if (!isNaN(idx)) {
+              currentIndex = idx;
+              // Check if the card is visible
+              const card = document.getElementById(`reviewCard${idx}`);
+              if (card && !card.classList.contains('hidden-filter')) {
+                renderReview();
+                card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              } else {
+                // If filtered out, show all first
+                applyFilter('all');
+                setTimeout(() => {
+                  const card2 = document.getElementById(`reviewCard${idx}`);
+                  if (card2) {
+                    card2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }, 100);
+              }
+            }
+          });
+        });
+
+        // Previous/Next buttons
+        document.getElementById('prevReviewBtn').addEventListener('click', function() {
+          const visibleCards = document.querySelectorAll('.review-card:not(.hidden-filter)');
+          let currentVisibleIndex = -1;
+          visibleCards.forEach((card, idx) => {
+            if (parseInt(card.dataset.index) === currentIndex) {
+              currentVisibleIndex = idx;
+            }
+          });
+          if (currentVisibleIndex > 0) {
+            const prevCard = visibleCards[currentVisibleIndex - 1];
+            if (prevCard) {
+              currentIndex = parseInt(prevCard.dataset.index);
+              renderReview();
+              prevCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+
+        document.getElementById('nextReviewBtn').addEventListener('click', function() {
+          const visibleCards = document.querySelectorAll('.review-card:not(.hidden-filter)');
+          let currentVisibleIndex = -1;
+          visibleCards.forEach((card, idx) => {
+            if (parseInt(card.dataset.index) === currentIndex) {
+              currentVisibleIndex = idx;
+            }
+          });
+          if (currentVisibleIndex < visibleCards.length - 1) {
+            const nextCard = visibleCards[currentVisibleIndex + 1];
+            if (nextCard) {
+              currentIndex = parseInt(nextCard.dataset.index);
+              renderReview();
+              nextCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+
+        // Keyboard navigation
+        document.removeEventListener('keydown', handleKeydown);
+        document.addEventListener('keydown', handleKeydown);
+
+        // Initial filter state - show all
+        applyFilter('all');
+        initAnimations();
+      }
+
+      function handleKeydown(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        
+        const visibleCards = document.querySelectorAll('.review-card:not(.hidden-filter)');
+        let currentVisibleIndex = -1;
+        visibleCards.forEach((card, idx) => {
+          if (parseInt(card.dataset.index) === currentIndex) {
+            currentVisibleIndex = idx;
+          }
+        });
+
+        if (e.key === 'ArrowLeft' && currentVisibleIndex > 0) {
+          e.preventDefault();
+          const prevCard = visibleCards[currentVisibleIndex - 1];
+          if (prevCard) {
+            currentIndex = parseInt(prevCard.dataset.index);
+            renderReview();
+            prevCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else if (e.key === 'ArrowRight' && currentVisibleIndex < visibleCards.length - 1) {
+          e.preventDefault();
+          const nextCard = visibleCards[currentVisibleIndex + 1];
+          if (nextCard) {
+            currentIndex = parseInt(nextCard.dataset.index);
+            renderReview();
+            nextCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+
+      function loadReview() {
+        const savedResult = localStorage.getItem('ilorin-prep-result');
+
+        if (!savedResult) {
+          document.getElementById('loadingState').style.display = 'none';
+          document.getElementById('emptyState').style.display = 'block';
+          initAnimations();
+          return;
+        }
+
+        try {
+          const data = JSON.parse(savedResult);
+          if (!data.results || data.results.length === 0) {
+            throw new Error('Invalid result data');
+          }
+          reviewData = data;
+          renderReview();
+        } catch (e) {
+          document.getElementById('loadingState').style.display = 'none';
+          document.getElementById('emptyState').style.display = 'block';
+          initAnimations();
+        }
+      }
+
+      function init() {
+        if (!initGSAP()) {
+          const checkGSAP = setInterval(() => {
+            if (initGSAP()) {
+              clearInterval(checkGSAP);
+              loadReview();
+            }
+          }, 50);
+          setTimeout(() => {
+            clearInterval(checkGSAP);
+            if (!gsapReady) {
+              initGSAP();
+              loadReview();
+            }
+          }, 2000);
+        } else {
+          loadReview();
+        }
+      }
+
+      window.addEventListener('load', init);
+
+    })();
+  </script>
+</body>
+</html>
