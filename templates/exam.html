@@ -535,6 +535,7 @@
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
       z-index: 200;
       display: none;
       align-items: center;
@@ -585,6 +586,18 @@
     .btn-secondary:focus-visible {
       outline: 2px solid #2b6ed7;
       outline-offset: 2px;
+    }
+    .error-banner {
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      color: #721c24;
+      display: none;
+    }
+    .error-banner i {
+      margin-right: 8px;
     }
     footer {
       padding: 28px 0 20px;
@@ -763,6 +776,11 @@
       border-color: #6a8db0;
       background: rgba(255,255,255,0.03);
     }
+    body.dark .error-banner {
+      background: #3a1a1a;
+      border-color: #6b2a2a;
+      color: #d97a7a;
+    }
     body.dark footer {
       background: #0a1420;
     }
@@ -792,37 +810,6 @@
       margin-right: 12px;
       font-size: 1.5rem;
       color: #2b6ed7;
-    }
-    .resume-banner {
-      background: rgba(43, 110, 215, 0.08);
-      border: 1px solid rgba(43, 110, 215, 0.25);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-      color: #14345c;
-    }
-    .resume-banner strong {
-      font-weight: 600;
-    }
-    .resume-banner .resume-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .resume-banner .btn-nav,
-    .resume-banner .btn-secondary {
-      padding: 6px 14px;
-      font-size: 0.82rem;
-    }
-    body.dark .resume-banner {
-      background: rgba(43, 110, 215, 0.12);
-      border-color: rgba(43, 110, 215, 0.3);
-      color: #cfe0fa;
     }
     @media (max-width: 1024px) {
       .exam-grid {
@@ -937,10 +924,6 @@
       .mobile-menu a {
         font-size: 1.3rem;
       }
-      .resume-banner {
-        flex-direction: column;
-        align-items: stretch;
-      }
     }
     @media (max-width: 480px) {
       .exam-header {
@@ -1004,19 +987,18 @@
 
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
     <button class="close-menu" id="closeMobileMenu" aria-label="Close menu"><i class="fas fa-xmark"></i></button>
-    <a href="index.html">Home</a>
-    <a href="guide.html">Guide</a>
-    <a href="exam.html" class="active">CBT</a>
-    <a href="exam.html" class="nav-cta-mobile">Continue Exam</a>
+    <a href="/">Home</a>
+    <a href="/guide">Guide</a>
+    <a href="/exam" class="active">CBT</a>
   </div>
 
   <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
     <div class="container">
-      <a href="index.html" class="nav-brand" aria-label="Ilorin Prep home"><i class="fas fa-graduation-cap"></i> Ilorin Prep</a>
+      <a href="/" class="nav-brand" aria-label="Ilorin Prep home"><i class="fas fa-graduation-cap"></i> Ilorin Prep</a>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="guide.html">Guide</a></li>
-        <li><a href="exam.html" class="nav-cta">CBT</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/guide">Guide</a></li>
+        <li><a href="/exam" class="nav-cta">CBT</a></li>
       </ul>
       <div class="nav-right">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
@@ -1052,11 +1034,9 @@
           <i class="fas fa-spinner fa-spin"></i> Loading questions...
         </div>
         <div id="questionContent" style="display:none;">
-          <div class="resume-banner" id="resumeBanner" style="display:none;">
-            <span><i class="fas fa-clock-rotate-left"></i> <strong>Resumed</strong> your in-progress exam.</span>
-            <div class="resume-actions">
-              <button class="btn-secondary" id="startOverBtn">Start Over</button>
-            </div>
+          <div class="error-banner" id="errorBanner">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorText">An error occurred.</span>
           </div>
           <div class="q-meta">
             <span><span id="qSubject">Subject</span> · <span id="qDifficulty">medium</span></span>
@@ -1111,24 +1091,20 @@
     (function() {
       'use strict';
 
-      const EXAM_STORAGE_KEY = 'ilorin-prep-exam';
+      const TOTAL_QUESTIONS = 100;
+      const TOTAL_TIME_MINUTES = 60;
 
       const examState = {
         questions: [],
         answers: {},
         currentIndex: 0,
         timer: null,
-        timeRemaining: 0,
-        totalTime: 0,
+        timeRemaining: TOTAL_TIME_MINUTES * 60,
+        totalTime: TOTAL_TIME_MINUTES,
         isSubmitted: false,
         startTime: null,
-        elapsedSeconds: 0
-      };
-
-      const subjectNames = {
-        english: 'English Language',
-        mathematics: 'Mathematics',
-        general_knowledge: 'General Knowledge'
+        elapsedSeconds: 0,
+        isLoaded: false
       };
 
       let gsapReady = false;
@@ -1142,9 +1118,6 @@
         return false;
       }
 
-      // Runs once, on first successful render. Does NOT touch .question-area —
-      // renderExam() already owns that element's entrance animation, and having
-      // both fire was resetting it to opacity:0 right after it faded in.
       function initAnimations() {
         if (entranceAnimated || !gsapReady) return;
         entranceAnimated = true;
@@ -1157,6 +1130,7 @@
         });
       }
 
+      // Mobile menu
       const hamburger = document.getElementById('hamburgerBtn');
       const mobileMenu = document.getElementById('mobileMenu');
       const closeMobile = document.getElementById('closeMobileMenu');
@@ -1222,6 +1196,7 @@
         });
       }
 
+      // Navbar scroll
       const navbar = document.getElementById('navbar');
       let scrollTimeout;
 
@@ -1237,6 +1212,7 @@
         });
       }, { passive: true });
 
+      // Theme
       const themeToggle = document.getElementById('themeToggle');
       const themeIcon = document.getElementById('themeIcon');
       const themeLabel = document.getElementById('themeLabel');
@@ -1273,148 +1249,90 @@
         });
       }
 
-      // Use the stable internal subject key (e.g. "mathematics"), not the
-      // display label ("Mathematics"), so saved answer keys never break if
-      // the display label text ever changes.
+      function showError(message) {
+        const banner = document.getElementById('errorBanner');
+        const text = document.getElementById('errorText');
+        text.textContent = message;
+        banner.style.display = 'block';
+      }
+
+      function hideError() {
+        document.getElementById('errorBanner').style.display = 'none';
+      }
+
+      // FIXED: Include subject in question key so answers are unique per subject
       function getQuestionKey(question) {
         return `${question._subjectKey || question.subject || 'general'}_${question.id}`;
-      }
-
-      function currentSubjectsParam() {
-        const subjectParam = new URLSearchParams(window.location.search).get('subjects');
-        return subjectParam ? subjectParam.split(',') : ['english', 'mathematics', 'general_knowledge'];
-      }
-
-      function tryRestoreSavedExam(selectedSubjects) {
-        let raw;
-        try {
-          raw = localStorage.getItem(EXAM_STORAGE_KEY);
-        } catch (e) {
-          return false;
-        }
-        if (!raw) return false;
-
-        let saved;
-        try {
-          saved = JSON.parse(raw);
-        } catch (e) {
-          localStorage.removeItem(EXAM_STORAGE_KEY);
-          return false;
-        }
-
-        if (!saved || saved.isSubmitted || !Array.isArray(saved.questions) || saved.questions.length === 0) {
-          localStorage.removeItem(EXAM_STORAGE_KEY);
-          return false;
-        }
-
-        // Only restore if it's the same subject set as this URL is asking for.
-        const savedSubjects = Array.from(new Set(saved.questions.map(q => q._subjectKey))).sort();
-        const wantedSubjects = [...selectedSubjects].sort();
-        const sameSet = savedSubjects.length === wantedSubjects.length &&
-          savedSubjects.every((s, i) => s === wantedSubjects[i]);
-        if (!sameSet) {
-          localStorage.removeItem(EXAM_STORAGE_KEY);
-          return false;
-        }
-
-        // Recompute remaining time from elapsed wall-clock time, don't trust a stale startTime blindly.
-        const totalTime = typeof saved.totalTime === 'number' ? saved.totalTime : 60;
-        const startTime = typeof saved.startTime === 'number' ? saved.startTime : Date.now();
-        const elapsed = Math.floor((Date.now() - startTime) / 1000);
-        const timeRemaining = Math.max(0, totalTime * 60 - elapsed);
-
-        if (timeRemaining <= 0) {
-          // Time already expired while away — don't silently resume a dead exam.
-          localStorage.removeItem(EXAM_STORAGE_KEY);
-          return false;
-        }
-
-        examState.questions = saved.questions;
-        examState.answers = saved.answers && typeof saved.answers === 'object' ? saved.answers : {};
-        examState.currentIndex = Number.isInteger(saved.currentIndex) ? Math.min(saved.currentIndex, saved.questions.length - 1) : 0;
-        examState.totalTime = totalTime;
-        examState.startTime = startTime;
-        examState.timeRemaining = timeRemaining;
-        examState.elapsedSeconds = elapsed;
-        examState.isSubmitted = false;
-
-        return true;
       }
 
       function loadQuestions() {
         const loadingState = document.getElementById('loadingState');
         const questionContent = document.getElementById('questionContent');
-        const resumeBanner = document.getElementById('resumeBanner');
 
-        const selectedSubjects = currentSubjectsParam();
+        fetch('/api/get-questions')
+          .then(res => {
+            if (!res.ok) throw new Error('Failed to load questions');
+            return res.json();
+          })
+          .then(data => {
+            if (!data.success) throw new Error(data.message || 'Failed to load questions');
 
-        const restored = tryRestoreSavedExam(selectedSubjects);
-        if (restored) {
-          loadingState.style.display = 'none';
-          questionContent.style.display = 'block';
-          resumeBanner.style.display = 'flex';
+            examState.questions = data.questions;
+            examState.totalTime = TOTAL_TIME_MINUTES;
+            examState.timeRemaining = TOTAL_TIME_MINUTES * 60;
+            examState.startTime = Date.now();
+            examState.elapsedSeconds = 0;
+            examState.isSubmitted = false;
+            examState.isLoaded = true;
 
-          renderExam();
-          startTimer();
-          initAnimations();
-          return;
-        }
+            loadingState.style.display = 'none';
+            questionContent.style.display = 'block';
 
-        // No valid saved session — clear anything stale and start fresh.
-        localStorage.removeItem(EXAM_STORAGE_KEY);
-        resumeBanner.style.display = 'none';
+            loadSavedAnswers();
+          })
+          .catch(err => {
+            loadingState.innerHTML = `<i class="fas fa-exclamation-circle"></i> Error loading questions: ${err.message}`;
+            console.error('Error loading questions:', err);
+          });
+      }
 
-        const loadPromises = selectedSubjects.map(subject => {
-          return fetch(`data/${subject}.json`)
-            .then(res => {
-              if (!res.ok) throw new Error(`Failed to load ${subject}`);
-              return res.json();
-            })
-            .then(data => {
-              return data.map(q => ({
-                ...q,
-                subject: subjectNames[subject] || subject.charAt(0).toUpperCase() + subject.slice(1),
-                _subjectKey: subject
-              }));
-            })
-            .catch(err => {
-              console.warn(`Could not load ${subject}:`, err);
-              return [];
-            });
-        });
+      function loadSavedAnswers() {
+        fetch('/api/get-answers')
+          .then(res => {
+            if (res.status === 401) {
+              window.location.href = '/guide';
+              return;
+            }
+            if (!res.ok) throw new Error('Failed to load answers');
+            return res.json();
+          })
+          .then(data => {
+            if (data.success && data.answers) {
+              const answers = data.answers;
+              Object.keys(answers).forEach(key => {
+                const answerData = answers[key];
+                if (answerData.selected) {
+                  examState.answers[key] = answerData.selected;
+                }
+              });
+            }
 
-        Promise.all(loadPromises).then(results => {
-          const allQuestions = results.flat();
-
-          if (allQuestions.length === 0) {
-            loadingState.innerHTML = '<i class="fas fa-exclamation-circle"></i> No questions available. Please check your data files.';
-            return;
-          }
-
-          examState.questions = allQuestions;
-          examState.answers = {};
-          examState.currentIndex = 0;
-          // FIXED: 60 minutes (3600 seconds) regardless of question count
-          examState.totalTime = 60;
-          examState.timeRemaining = 60 * 60;
-          examState.startTime = Date.now();
-          examState.elapsedSeconds = 0;
-          examState.isSubmitted = false;
-
-          loadingState.style.display = 'none';
-          questionContent.style.display = 'block';
-
-          renderExam();
-          startTimer();
-          initAnimations();
-          saveExamState();
-        }).catch(err => {
-          loadingState.innerHTML = `<i class="fas fa-exclamation-circle"></i> Error loading questions: ${err.message}`;
-        });
+            renderExam();
+            startTimer();
+            initAnimations();
+          })
+          .catch(err => {
+            console.warn('Could not load saved answers:', err);
+            renderExam();
+            startTimer();
+            initAnimations();
+          });
       }
 
       function renderExam() {
         const questions = examState.questions;
+        if (!questions || questions.length === 0) return;
+
         const currentIndex = examState.currentIndex;
         const currentQ = questions[currentIndex];
         if (!currentQ) return;
@@ -1479,10 +1397,45 @@
 
       function selectAnswer(question, optionLabel) {
         if (examState.isSubmitted) return;
+
         const questionKey = getQuestionKey(question);
+        const previousAnswer = examState.answers[questionKey];
         examState.answers[questionKey] = optionLabel;
-        renderExam();
-        saveExamState();
+
+        const isCorrect = optionLabel === question.answer;
+        const payload = {
+          question_number: question.id,
+          selected_answer: optionLabel,
+          is_correct: isCorrect
+        };
+
+        fetch('/api/save-answer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+        .then(res => {
+          if (!res.ok) {
+            if (res.status === 401) {
+              window.location.href = '/guide';
+              return;
+            }
+            throw new Error('Failed to save answer');
+          }
+          return res.json();
+        })
+        .then(data => {
+          if (!data.success) {
+            console.warn('Server did not save answer:', data.message);
+            examState.answers[questionKey] = previousAnswer;
+          }
+          renderExam();
+        })
+        .catch(err => {
+          console.warn('Could not save answer to server:', err);
+          examState.answers[questionKey] = previousAnswer;
+          renderExam();
+        });
       }
 
       function updateProgress() {
@@ -1511,7 +1464,6 @@
           dot.addEventListener('click', () => {
             examState.currentIndex = idx;
             renderExam();
-            saveExamState();
           });
           grid.appendChild(dot);
         });
@@ -1536,8 +1488,6 @@
             clearInterval(examState.timer);
             submitExam(true);
           }
-
-          saveExamState();
         }, 1000);
       }
 
@@ -1559,24 +1509,6 @@
         if (remaining <= 0) {
           timerText.textContent = '00:00';
           timerDisplay.classList.add('warning');
-        }
-      }
-
-      function saveExamState() {
-        const data = {
-          questions: examState.questions,
-          answers: examState.answers,
-          currentIndex: examState.currentIndex,
-          timeRemaining: examState.timeRemaining,
-          totalTime: examState.totalTime,
-          startTime: examState.startTime,
-          elapsedSeconds: examState.elapsedSeconds,
-          isSubmitted: examState.isSubmitted
-        };
-        try {
-          localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(data));
-        } catch (e) {
-          console.warn('Could not save exam progress:', e);
         }
       }
 
@@ -1646,17 +1578,43 @@
           submittedAt: new Date().toISOString()
         };
 
-        localStorage.setItem('ilorin-prep-result', JSON.stringify(examResult));
-        localStorage.removeItem(EXAM_STORAGE_KEY);
+        fetch('/api/submit-exam', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            score: score,
+            total: total,
+            percentage: percentage,
+            correct: correct,
+            wrong: wrong,
+            unanswered: unanswered,
+            time_used: examState.elapsedSeconds,
+            results: results
+          })
+        })
+        .then(res => {
+          if (!res.ok) {
+            console.warn('Server submission may have failed:', res.status);
+          }
+          return res.json().catch(() => ({}));
+        })
+        .then(data => {
+          console.log('Exam submitted:', data);
+        })
+        .catch(err => {
+          console.warn('Could not submit to server:', err);
+        });
 
-        window.location.href = 'result.html';
+        localStorage.setItem('ilorin-prep-result', JSON.stringify(examResult));
+
+        window.location.href = '/result';
       }
 
+      // Event listeners
       document.getElementById('prevBtn').addEventListener('click', () => {
         if (examState.currentIndex > 0) {
           examState.currentIndex--;
           renderExam();
-          saveExamState();
         }
       });
 
@@ -1666,7 +1624,6 @@
         } else {
           examState.currentIndex++;
           renderExam();
-          saveExamState();
         }
       });
 
@@ -1689,18 +1646,6 @@
         }
       });
 
-      document.getElementById('startOverBtn').addEventListener('click', () => {
-        if (examState.timer) {
-          clearInterval(examState.timer);
-        }
-        localStorage.removeItem(EXAM_STORAGE_KEY);
-        document.getElementById('resumeBanner').style.display = 'none';
-        document.getElementById('loadingState').style.display = 'flex';
-        document.getElementById('loadingState').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading questions...';
-        document.getElementById('questionContent').style.display = 'none';
-        loadQuestions();
-      });
-
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           document.getElementById('submitModal').classList.remove('active');
@@ -1708,8 +1653,6 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        // Don't hijack arrow keys while focus is on something that uses them
-        // itself (text inputs, or the option items which are keyboard-focusable).
         const tag = e.target.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         if (e.target.classList && e.target.classList.contains('option-item')) return;
@@ -1718,7 +1661,6 @@
           e.preventDefault();
           examState.currentIndex--;
           renderExam();
-          saveExamState();
         } else if (e.key === 'ArrowRight') {
           e.preventDefault();
           if (examState.currentIndex === examState.questions.length - 1) {
@@ -1726,7 +1668,6 @@
           } else {
             examState.currentIndex++;
             renderExam();
-            saveExamState();
           }
         }
       });

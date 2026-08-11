@@ -539,6 +539,18 @@
       color: #3d5a78;
       margin-bottom: 28px;
     }
+    .error-banner {
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      color: #721c24;
+      display: none;
+    }
+    .error-banner i {
+      margin-right: 8px;
+    }
     footer {
       padding: 28px 0 20px;
       background: #f8fafd;
@@ -714,6 +726,11 @@
     body.dark .empty-state p {
       color: #99b8e0;
     }
+    body.dark .error-banner {
+      background: #3a1a1a;
+      border-color: #6b2a2a;
+      color: #d97a7a;
+    }
     body.dark footer {
       background: #0a1420;
     }
@@ -852,20 +869,20 @@
 
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
     <button class="close-menu" id="closeMobileMenu" aria-label="Close menu"><i class="fas fa-xmark"></i></button>
-    <a href="index.html">Home</a>
-    <a href="guide.html">Guide</a>
-    <a href="exam.html">CBT</a>
-    <a href="result.html" class="active">Results</a>
+    <a href="/">Home</a>
+    <a href="/guide">Guide</a>
+    <a href="/exam">CBT</a>
+    <a href="/result" class="active">Results</a>
   </div>
 
   <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
     <div class="container">
-      <a href="index.html" class="nav-brand" aria-label="Ilorin Prep home"><i class="fas fa-graduation-cap"></i> Ilorin Prep</a>
+      <a href="/" class="nav-brand" aria-label="Ilorin Prep home"><i class="fas fa-graduation-cap"></i> Ilorin Prep</a>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="guide.html">Guide</a></li>
-        <li><a href="exam.html">CBT</a></li>
-        <li><a href="result.html" class="nav-cta">Results</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/guide">Guide</a></li>
+        <li><a href="/exam">CBT</a></li>
+        <li><a href="/result" class="nav-cta">Results</a></li>
       </ul>
       <div class="nav-right">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
@@ -887,15 +904,29 @@
 
     <section id="resultContent">
       <div class="container">
+        <div id="errorBanner" class="error-banner">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="errorText">An error occurred.</span>
+        </div>
+
         <div id="loadingState" class="loading-spinner">
           <i class="fas fa-spinner fa-spin"></i> Loading your results...
         </div>
+
         <div id="resultDisplay" style="display:none;"></div>
+
+        <div id="noSessionState" style="display:none;" class="empty-state">
+          <div class="icon"><i class="fas fa-sign-in-alt"></i></div>
+          <h2>No Active Session</h2>
+          <p>Please start a practice session first.</p>
+          <a href="/guide" class="btn-primary"><i class="fas fa-play"></i> Start Practice</a>
+        </div>
+
         <div id="emptyState" style="display:none;" class="empty-state">
           <div class="icon"><i class="fas fa-file-alt"></i></div>
           <h2>No completed exam found</h2>
           <p>You haven't completed a practice exam yet. Start one now to see your results.</p>
-          <a href="guide.html" class="btn-primary"><i class="fas fa-play"></i> Start Practice</a>
+          <a href="/guide" class="btn-primary"><i class="fas fa-play"></i> Start Practice</a>
         </div>
       </div>
     </section>
@@ -1095,6 +1126,17 @@
         });
       }
 
+      function showError(message) {
+        const banner = document.getElementById('errorBanner');
+        const text = document.getElementById('errorText');
+        text.textContent = message;
+        banner.style.display = 'block';
+      }
+
+      function hideError() {
+        document.getElementById('errorBanner').style.display = 'none';
+      }
+
       function formatTime(seconds) {
         if (!seconds || seconds < 0) return '--:--';
         const mins = Math.floor(seconds / 60);
@@ -1136,22 +1178,25 @@
 
       function renderResult(data) {
         const container = document.getElementById('resultDisplay');
-        const { results, score, total, percentage, correct, wrong, unanswered, timeUsed, timeRemaining, totalTime } = data;
+        const { results, score, total, percentage, correct, wrong, unanswered, time_used } = data;
 
         const message = getMessage(percentage);
 
-        // Build subject stats
         const subjectStats = {};
-        results.forEach(r => {
-          const subject = r.question.subject || 'General';
-          if (!subjectStats[subject]) {
-            subjectStats[subject] = { correct: 0, total: 0 };
-          }
-          subjectStats[subject].total++;
-          if (r.isCorrect) subjectStats[subject].correct++;
-        });
+        if (results && results.length > 0) {
+          results.forEach(r => {
+            const subject = r.question.subject || 'General';
+            if (!subjectStats[subject]) {
+              subjectStats[subject] = { correct: 0, total: 0 };
+            }
+            subjectStats[subject].total++;
+            if (r.isCorrect) subjectStats[subject].correct++;
+          });
+        }
 
         const subjectEntries = Object.entries(subjectStats);
+        const totalTime = 60 * 60;
+        const usedTime = time_used || data.timeUsed || 0;
 
         container.innerHTML = `
           <div class="score-section">
@@ -1222,11 +1267,11 @@
                 <div class="label">Total Time</div>
               </div>
               <div class="time-item">
-                <div class="value">${formatTime(timeUsed)}</div>
+                <div class="value">${formatTime(usedTime)}</div>
                 <div class="label">Time Used</div>
               </div>
               <div class="time-item">
-                <div class="value">${formatTime(timeRemaining)}</div>
+                <div class="value">${formatTime(Math.max(0, totalTime - usedTime))}</div>
                 <div class="label">Time Remaining</div>
               </div>
             </div>
@@ -1242,10 +1287,10 @@
 
           <div class="actions-section">
             <div class="actions" id="actionButtons">
-              <a href="review.html" class="btn-primary success">
+              <a href="/review" class="btn-primary success">
                 <i class="fas fa-arrow-right"></i> Review Answers
               </a>
-              <a href="guide.html" class="btn-secondary">
+              <a href="/guide" class="btn-secondary" id="practiceAgainBtn">
                 <i class="fas fa-redo"></i> Practice Again
               </a>
             </div>
@@ -1254,11 +1299,10 @@
 
         container.style.display = 'block';
         document.getElementById('loadingState').style.display = 'none';
+        hideError();
 
-        // Trigger animations after DOM update
         setTimeout(() => {
           initAnimations();
-          // Animate progress bars
           document.querySelectorAll('.subject-item .bar').forEach(bar => {
             const pct = bar.style.width;
             bar.style.width = '0%';
@@ -1273,28 +1317,97 @@
         const loadingState = document.getElementById('loadingState');
         const resultDisplay = document.getElementById('resultDisplay');
         const emptyState = document.getElementById('emptyState');
+        const noSessionState = document.getElementById('noSessionState');
 
+        // FIRST: Check localStorage (from exam submission)
         const savedResult = localStorage.getItem('ilorin-prep-result');
 
-        if (!savedResult) {
-          loadingState.style.display = 'none';
-          emptyState.style.display = 'block';
-          initAnimations();
-          return;
+        if (savedResult) {
+          try {
+            const data = JSON.parse(savedResult);
+            if (data.results && data.results.length > 0) {
+              loadingState.style.display = 'none';
+              hideError();
+              renderResult(data);
+              return;
+            }
+          } catch (e) {
+            console.warn('Could not parse saved result:', e);
+          }
         }
 
-        try {
-          const data = JSON.parse(savedResult);
-          if (!data.results || data.results.length === 0) {
-            throw new Error('Invalid result data');
-          }
-          renderResult(data);
-        } catch (e) {
-          loadingState.style.display = 'none';
-          emptyState.style.display = 'block';
-          initAnimations();
-        }
+        // SECOND: Try server API as fallback
+        fetch('/api/get-results')
+          .then(res => {
+            if (res.status === 401) {
+              loadingState.style.display = 'none';
+              noSessionState.style.display = 'block';
+              initAnimations();
+              return;
+            }
+            if (!res.ok) throw new Error('Failed to load results');
+            return res.json();
+          })
+          .then(data => {
+            if (!data) return;
+
+            if (data.success && data.results) {
+              const serverResults = data.results;
+              const formattedData = {
+                results: serverResults.results || [],
+                score: serverResults.score || 0,
+                total: serverResults.total || 100,
+                percentage: serverResults.percentage || 0,
+                correct: serverResults.correct || 0,
+                wrong: serverResults.wrong || 0,
+                unanswered: serverResults.unanswered || 0,
+                time_used: serverResults.time_used || 0,
+              };
+              loadingState.style.display = 'none';
+              hideError();
+              renderResult(formattedData);
+            } else if (data.message === 'No completed exam found') {
+              loadingState.style.display = 'none';
+              emptyState.style.display = 'block';
+              initAnimations();
+            } else {
+              throw new Error(data.message || 'Failed to load results');
+            }
+          })
+          .catch(err => {
+            const fallback = localStorage.getItem('ilorin-prep-result');
+            if (fallback) {
+              try {
+                const data = JSON.parse(fallback);
+                if (data.results && data.results.length > 0) {
+                  loadingState.style.display = 'none';
+                  hideError();
+                  renderResult(data);
+                  return;
+                }
+              } catch (e) {}
+            }
+
+            loadingState.style.display = 'none';
+            showError(err.message || 'Could not load results. Please try again.');
+            initAnimations();
+          });
       }
+
+      // Practice Again button - clear session and go to guide
+      document.addEventListener('click', function(e) {
+        if (e.target.id === 'practiceAgainBtn' || e.target.closest('#practiceAgainBtn')) {
+          e.preventDefault();
+          fetch('/api/clear-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+          })
+          .catch(() => {})
+          .finally(() => {
+            window.location.href = '/guide';
+          });
+        }
+      });
 
       function init() {
         if (!initGSAP()) {

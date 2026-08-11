@@ -644,6 +644,18 @@
       align-items: center;
       margin-right: 4px;
     }
+    .error-banner {
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      color: #721c24;
+      display: none;
+    }
+    .error-banner i {
+      margin-right: 8px;
+    }
     footer {
       padding: 28px 0 20px;
       background: #f8fafd;
@@ -869,6 +881,11 @@
     }
     body.dark .empty-state p {
       color: #99b8e0;
+    }
+    body.dark .error-banner {
+      background: #3a1a1a;
+      border-color: #6b2a2a;
+      color: #d97a7a;
     }
     body.dark footer {
       background: #0a1420;
@@ -1100,22 +1117,22 @@
 
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
     <button class="close-menu" id="closeMobileMenu" aria-label="Close menu"><i class="fas fa-xmark"></i></button>
-    <a href="index.html">Home</a>
-    <a href="guide.html">Guide</a>
-    <a href="exam.html">CBT</a>
-    <a href="result.html">Results</a>
-    <a href="review.html" class="active">Review</a>
+    <a href="/">Home</a>
+    <a href="/guide">Guide</a>
+    <a href="/exam">CBT</a>
+    <a href="/result">Results</a>
+    <a href="/review" class="active">Review</a>
   </div>
 
   <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
     <div class="container">
-      <a href="index.html" class="nav-brand" aria-label="Ilorin Prep home"><i class="fas fa-graduation-cap"></i> Ilorin Prep</a>
+      <a href="/" class="nav-brand" aria-label="Ilorin Prep home"><i class="fas fa-graduation-cap"></i> Ilorin Prep</a>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="guide.html">Guide</a></li>
-        <li><a href="exam.html">CBT</a></li>
-        <li><a href="result.html">Results</a></li>
-        <li><a href="review.html" class="nav-cta">Review</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/guide">Guide</a></li>
+        <li><a href="/exam">CBT</a></li>
+        <li><a href="/result">Results</a></li>
+        <li><a href="/review" class="nav-cta">Review</a></li>
       </ul>
       <div class="nav-right">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
@@ -1137,15 +1154,29 @@
 
     <section id="reviewContent">
       <div class="container">
+        <div id="errorBanner" class="error-banner">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="errorText">An error occurred.</span>
+        </div>
+
         <div id="loadingState" class="loading-spinner">
           <i class="fas fa-spinner fa-spin"></i> Loading your review...
         </div>
+
         <div id="reviewDisplay" style="display:none;"></div>
+
+        <div id="noSessionState" style="display:none;" class="empty-state">
+          <div class="icon"><i class="fas fa-sign-in-alt"></i></div>
+          <h2>No Active Session</h2>
+          <p>Please start a practice session first.</p>
+          <a href="/guide" class="btn-primary"><i class="fas fa-play"></i> Start Practice</a>
+        </div>
+
         <div id="emptyState" style="display:none;" class="empty-state">
           <div class="icon"><i class="fas fa-file-alt"></i></div>
           <h2>No exam data found</h2>
           <p>Complete a practice exam first, then come back here to review your answers.</p>
-          <a href="guide.html" class="btn-primary"><i class="fas fa-play"></i> Start Practice</a>
+          <a href="/guide" class="btn-primary"><i class="fas fa-play"></i> Start Practice</a>
         </div>
       </div>
     </section>
@@ -1169,13 +1200,7 @@
       let currentIndex = 0;
       let gsapReady = false;
       let animationsInitialized = false;
-      let currentFilter = 'all'; // 'all', 'unanswered', 'answers'
-
-      const subjectNames = {
-        english: 'English Language',
-        mathematics: 'Mathematics',
-        general_knowledge: 'General Knowledge'
-      };
+      let currentFilter = 'all';
 
       function initGSAP() {
         if (typeof gsap !== 'undefined') {
@@ -1326,6 +1351,18 @@
         });
       }
 
+      function showError(message) {
+        const banner = document.getElementById('errorBanner');
+        const text = document.getElementById('errorText');
+        text.textContent = message;
+        banner.style.display = 'block';
+      }
+
+      function hideError() {
+        document.getElementById('errorBanner').style.display = 'none';
+      }
+
+      // FIXED: Include subject in question key for unique identification
       function getQuestionKey(question) {
         return `${question._subjectKey || question.subject || 'general'}_${question.id}`;
       }
@@ -1339,7 +1376,7 @@
         currentFilter = filter;
         const cards = document.querySelectorAll('.review-card');
         const filterBtn = document.querySelector('.filter-btn');
-        
+
         cards.forEach(card => {
           const status = card.dataset.status;
           if (filter === 'all') {
@@ -1359,19 +1396,18 @@
           }
         });
 
-        // Update button state
         if (filterBtn) {
           if (filter === 'all') {
             filterBtn.innerHTML = '<i class="fas fa-filter"></i> Filter';
             filterBtn.classList.remove('active');
           } else {
             const label = filter === 'unanswered' ? 'Unanswered' : 'Answers';
-            filterBtn.innerHTML = `<i class="fas fa-filter"></i> ${label} (${filter === 'unanswered' ? document.querySelectorAll('.review-card:not(.hidden-filter)').length : document.querySelectorAll('.review-card:not(.hidden-filter)').length})`;
+            const count = document.querySelectorAll('.review-card:not(.hidden-filter)').length;
+            filterBtn.innerHTML = `<i class="fas fa-filter"></i> ${label} (${count})`;
             filterBtn.classList.add('active');
           }
         }
 
-        // Update current index to first visible card
         const visibleCards = document.querySelectorAll('.review-card:not(.hidden-filter)');
         if (visibleCards.length > 0) {
           const firstVisibleIndex = parseInt(visibleCards[0].dataset.index);
@@ -1387,7 +1423,7 @@
         const visibleCards = document.querySelectorAll('.review-card:not(.hidden-filter)');
         const currentCard = document.querySelector(`.review-card[data-index="${currentIndex}"]`);
         const isVisible = currentCard && !currentCard.classList.contains('hidden-filter');
-        
+
         if (!isVisible && visibleCards.length > 0) {
           const firstVisibleIndex = parseInt(visibleCards[0].dataset.index);
           if (!isNaN(firstVisibleIndex)) {
@@ -1423,9 +1459,7 @@
         const container = document.getElementById('reviewDisplay');
         const { results } = reviewData;
 
-        let correct = 0,
-          wrong = 0,
-          unanswered = 0;
+        let correct = 0, wrong = 0, unanswered = 0;
         results.forEach(r => {
           const status = getStatus(r);
           if (status === 'correct') correct++;
@@ -1456,7 +1490,6 @@
           </div>
         `;
 
-        // Filter bar
         html += `
           <div class="filter-bar">
             <span class="filter-label"><i class="fas fa-sliders-h"></i> Filter:</span>
@@ -1478,7 +1511,6 @@
         html += `<div class="review-grid">`;
         html += `<div class="review-cards" id="reviewCards">`;
 
-        // Render all cards
         results.forEach((result, idx) => {
           const q = result.question;
           const status = getStatus(result);
@@ -1486,15 +1518,17 @@
 
           let statusLabel = 'Correct';
           let statusClass = 'correct';
-          if (status === 'wrong') { statusLabel = 'Wrong';
-            statusClass = 'wrong'; } else if (status === 'unanswered') { statusLabel = 'Unanswered';
-            statusClass = 'unanswered'; }
+          if (status === 'wrong') { statusLabel = 'Wrong'; statusClass = 'wrong'; }
+          else if (status === 'unanswered') { statusLabel = 'Unanswered'; statusClass = 'unanswered'; }
 
           html += `
             <div class="review-card" data-index="${idx}" data-status="${status}" id="reviewCard${idx}">
               <div class="r-meta">
                 <span><strong>Question ${idx + 1}</strong> · ${q.subject || 'General'} · ${q.difficulty || 'medium'}</span>
-                <span class="status-badge ${statusClass}"><i class="fas ${status === 'correct' ? 'fa-check-circle' : status === 'wrong' ? 'fa-times-circle' : 'fa-minus-circle'}"></i> ${statusLabel}</span>
+                <span class="status-badge ${statusClass}">
+                  <i class="fas ${status === 'correct' ? 'fa-check-circle' : status === 'wrong' ? 'fa-times-circle' : 'fa-minus-circle'}"></i>
+                  ${statusLabel}
+                </span>
               </div>
               <div class="r-question">${q.question}</div>
               <div class="r-options">
@@ -1571,7 +1605,6 @@
         </div>
         `;
 
-        // Navigation buttons
         html += `
           <div class="review-nav-buttons" id="reviewNavButtons">
             <div class="nav-group">
@@ -1588,22 +1621,19 @@
 
         html += `
           <div class="review-footer">
-            <a href="result.html" class="btn-primary"><i class="fas fa-arrow-left"></i> Back to Results</a>
+            <a href="/result" class="btn-primary"><i class="fas fa-arrow-left"></i> Back to Results</a>
           </div>
         `;
 
         container.innerHTML = html;
         container.style.display = 'block';
         document.getElementById('loadingState').style.display = 'none';
+        hideError();
 
-        // Filter logic
-        let filterActive = false;
-
+        // Filter event listeners
         document.getElementById('filterUnanswered').addEventListener('click', function() {
           if (unanswered === 0) return;
           applyFilter('unanswered');
-          filterActive = true;
-          // Scroll to first unanswered card
           const firstUnanswered = document.querySelector('.review-card:not(.hidden-filter)');
           if (firstUnanswered) {
             firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1613,7 +1643,6 @@
         document.getElementById('filterAnswers').addEventListener('click', function() {
           if (correct + wrong === 0) return;
           applyFilter('answers');
-          filterActive = true;
           const firstAnswer = document.querySelector('.review-card:not(.hidden-filter)');
           if (firstAnswer) {
             firstAnswer.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1622,7 +1651,6 @@
 
         document.getElementById('showAll').addEventListener('click', function() {
           applyFilter('all');
-          filterActive = false;
         });
 
         // Dots navigation
@@ -1631,13 +1659,11 @@
             const idx = parseInt(this.dataset.index);
             if (!isNaN(idx)) {
               currentIndex = idx;
-              // Check if the card is visible
               const card = document.getElementById(`reviewCard${idx}`);
               if (card && !card.classList.contains('hidden-filter')) {
                 renderReview();
                 card.scrollIntoView({ behavior: 'smooth', block: 'start' });
               } else {
-                // If filtered out, show all first
                 applyFilter('all');
                 setTimeout(() => {
                   const card2 = document.getElementById(`reviewCard${idx}`);
@@ -1691,14 +1717,13 @@
         document.removeEventListener('keydown', handleKeydown);
         document.addEventListener('keydown', handleKeydown);
 
-        // Initial filter state - show all
         applyFilter('all');
         initAnimations();
       }
 
       function handleKeydown(e) {
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-        
+
         const visibleCards = document.querySelectorAll('.review-card:not(.hidden-filter)');
         let currentVisibleIndex = -1;
         visibleCards.forEach((card, idx) => {
@@ -1727,27 +1752,57 @@
       }
 
       function loadReview() {
+        const loadingState = document.getElementById('loadingState');
+        const emptyState = document.getElementById('emptyState');
+        const noSessionState = document.getElementById('noSessionState');
+
+        // Try localStorage first (from exam submission)
         const savedResult = localStorage.getItem('ilorin-prep-result');
 
-        if (!savedResult) {
-          document.getElementById('loadingState').style.display = 'none';
-          document.getElementById('emptyState').style.display = 'block';
-          initAnimations();
-          return;
+        if (savedResult) {
+          try {
+            const data = JSON.parse(savedResult);
+            if (data.results && data.results.length > 0) {
+              reviewData = data;
+              renderReview();
+              return;
+            }
+          } catch (e) {
+            console.warn('Could not parse saved result:', e);
+          }
         }
 
-        try {
-          const data = JSON.parse(savedResult);
-          if (!data.results || data.results.length === 0) {
-            throw new Error('Invalid result data');
-          }
-          reviewData = data;
-          renderReview();
-        } catch (e) {
-          document.getElementById('loadingState').style.display = 'none';
-          document.getElementById('emptyState').style.display = 'block';
-          initAnimations();
-        }
+        // If no localStorage, try server
+        fetch('/api/get-results')
+          .then(res => {
+            if (res.status === 401) {
+              loadingState.style.display = 'none';
+              noSessionState.style.display = 'block';
+              initAnimations();
+              return;
+            }
+            if (!res.ok) throw new Error('Failed to load results');
+            return res.json();
+          })
+          .then(data => {
+            if (!data) return;
+
+            if (data.success && data.results) {
+              reviewData = data.results;
+              renderReview();
+            } else if (data.message === 'No completed exam found') {
+              loadingState.style.display = 'none';
+              emptyState.style.display = 'block';
+              initAnimations();
+            } else {
+              throw new Error(data.message || 'Failed to load results');
+            }
+          })
+          .catch(err => {
+            loadingState.style.display = 'none';
+            showError(err.message || 'Could not load review data. Please try again.');
+            initAnimations();
+          });
       }
 
       function init() {

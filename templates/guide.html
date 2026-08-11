@@ -157,6 +157,9 @@
       font-size: 0.9rem;
       transition: background 0.2s, transform 0.1s;
       display: inline-block;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
     }
     .nav-cta:hover,
     .nav-cta:focus {
@@ -235,6 +238,9 @@
       padding: 12px 40px;
       border-radius: 60px;
       font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
     }
     .mobile-menu .nav-cta-mobile:hover,
     .mobile-menu .nav-cta-mobile:focus {
@@ -421,6 +427,7 @@
       transition: background 0.2s, transform 0.1s;
       text-decoration: none;
       white-space: nowrap;
+      font-family: inherit;
     }
     .btn-primary i {
       font-size: 0.9rem;
@@ -506,6 +513,153 @@
       text-align: center;
     }
 
+    /* Code Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 32px;
+      padding: 40px 36px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+      transition: background 0.3s, border 0.3s;
+      position: relative;
+      animation: modalFadeIn 0.3s ease;
+    }
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      color: #0b1a2b;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .modal-close:hover {
+      color: #2b6ed7;
+    }
+    .modal-close:focus-visible {
+      outline: 2px solid #2b6ed7;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    .modal-content h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .modal-content .modal-sub {
+      color: #2a4058;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .modal-content .modal-sub strong {
+      color: #0b1a2b;
+    }
+    .modal-content .input-group {
+      margin-bottom: 20px;
+    }
+    .modal-content .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #2a4058;
+      margin-bottom: 6px;
+    }
+    .modal-content .input-group input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.15em;
+      border: 1px solid #d0dce8;
+      border-radius: 14px;
+      background: #f5f8fc;
+      color: #0b1a2b;
+      transition: border 0.2s, background 0.2s;
+      text-transform: uppercase;
+    }
+    .modal-content .input-group input:focus {
+      outline: none;
+      border-color: #2b6ed7;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(43, 110, 215, 0.12);
+    }
+    .modal-content .input-group input::placeholder {
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: #8aa3c0;
+      text-transform: none;
+    }
+    .modal-content .error-message {
+      color: #d9534f;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .modal-content .error-message.visible {
+      display: flex;
+    }
+    .modal-content .error-message i {
+      font-size: 0.9rem;
+    }
+    .modal-content .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .modal-content .modal-actions .btn-primary {
+      width: 100%;
+      justify-content: center;
+      padding: 14px;
+      font-size: 1rem;
+    }
+    .modal-content .modal-actions .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .modal-content .modal-footer-note {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: #6d8aa8;
+      text-align: center;
+    }
+    .modal-content .modal-footer-note i {
+      margin-right: 4px;
+    }
+
     body.dark {
       background: #0d1824;
       color: #e8edf4;
@@ -541,6 +695,7 @@
     body.dark .nav-cta:hover,
     body.dark .nav-cta:focus {
       background: #3f82e8;
+      color: white !important;
     }
     body.dark .hamburger {
       color: #e8edf4;
@@ -560,10 +715,12 @@
     }
     body.dark .mobile-menu .nav-cta-mobile {
       background: #2b6ed7;
+      color: white !important;
     }
     body.dark .mobile-menu .nav-cta-mobile:hover,
     body.dark .mobile-menu .nav-cta-mobile:focus {
       background: #3f82e8;
+      color: white !important;
     }
     body.dark .close-menu {
       color: #e8edf4;
@@ -639,6 +796,48 @@
       background: rgba(255,255,255,0.05);
     }
 
+    /* Dark mode modal */
+    body.dark .modal-overlay {
+      background: rgba(0, 0, 0, 0.6);
+    }
+    body.dark .modal-content {
+      background: #152433;
+      border: 1px solid #1f3850;
+    }
+    body.dark .modal-close {
+      color: #e8edf4;
+    }
+    body.dark .modal-close:hover {
+      color: #6a9df5;
+    }
+    body.dark .modal-content h2 {
+      color: #e8edf4;
+    }
+    body.dark .modal-content .modal-sub {
+      color: #b0c8e8;
+    }
+    body.dark .modal-content .modal-sub strong {
+      color: #e8edf4;
+    }
+    body.dark .modal-content .input-group label {
+      color: #b0c8e8;
+    }
+    body.dark .modal-content .input-group input {
+      background: #1b2c3f;
+      border-color: #3a5776;
+      color: #e8edf4;
+    }
+    body.dark .modal-content .input-group input:focus {
+      border-color: #2b6ed7;
+      background: #1f3850;
+    }
+    body.dark .modal-content .input-group input::placeholder {
+      color: #5a7a9a;
+    }
+    body.dark .modal-content .modal-footer-note {
+      color: #5a7a9a;
+    }
+
     @media (max-width: 1024px) {
       .page-header h1 {
         font-size: 2.8rem;
@@ -664,6 +863,9 @@
       }
       .page-header {
         padding: 120px 0 30px;
+      }
+      .modal-content {
+        padding: 32px 24px;
       }
     }
     @media (max-width: 768px) {
@@ -696,6 +898,14 @@
       }
       .rule-item {
         padding: 14px 16px;
+      }
+      .modal-content {
+        padding: 28px 20px;
+        max-width: 100%;
+        margin: 16px;
+      }
+      .modal-content h2 {
+        font-size: 1.5rem;
       }
     }
     @media (max-width: 480px) {
@@ -764,6 +974,17 @@
       .nav-brand i {
         font-size: 1rem;
       }
+      .modal-content {
+        padding: 24px 16px;
+        border-radius: 24px;
+      }
+      .modal-content h2 {
+        font-size: 1.3rem;
+      }
+      .modal-content .input-group input {
+        font-size: 1rem;
+        padding: 12px 14px;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       *,
@@ -773,6 +994,9 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+      .modal-content {
+        animation: none;
+      }
     }
   </style>
 </head>
@@ -780,19 +1004,18 @@
 
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
     <button class="close-menu" id="closeMobileMenu" aria-label="Close menu"><i class="fas fa-xmark"></i></button>
-    <a href="index.html">Home</a>
-    <a href="guide.html" class="active">Guide</a>
-    <a href="exam.html">CBT</a>
-    <a href="exam.html" class="nav-cta-mobile">Start Practice</a>
+    <a href="/">Home</a>
+    <a href="/guide" class="active">Guide</a>
+    <button class="nav-cta-mobile" id="mobileStartBtn">Start Practice</button>
   </div>
 
   <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
     <div class="container">
-      <a href="index.html" class="nav-brand" aria-label="Ilorin Prep home"><i class="fas fa-graduation-cap"></i> Ilorin Prep</a>
+      <a href="/" class="nav-brand" aria-label="Ilorin Prep home"><i class="fas fa-graduation-cap"></i> Ilorin Prep</a>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="guide.html" class="active">Guide</a></li>
-        <li><a href="exam.html" class="nav-cta">Start Practice</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/guide" class="active">Guide</a></li>
+        <li><button class="nav-cta" id="navStartBtn">Start Practice</button></li>
       </ul>
       <div class="nav-right">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
@@ -866,7 +1089,7 @@
         <div class="confirmation-box">
           <h2>Ready to begin?</h2>
           <p>You're all set. Take your time, stay focused, and do your best.</p>
-          <a href="exam.html" class="btn-primary">Start CBT <i class="fas fa-arrow-right"></i></a>
+          <button class="btn-primary" id="confirmStartBtn">Start CBT <i class="fas fa-arrow-right"></i></button>
         </div>
       </div>
     </section>
@@ -878,13 +1101,34 @@
     <div class="container footer-grid">
       <div class="footer-brand"><i class="fas fa-graduation-cap" style="margin-right:8px;"></i>Ilorin Prep</div>
       <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="guide.html">Guide</a>
-        <a href="exam.html">Start Practice</a>
+        <a href="/">Home</a>
+        <a href="/guide">Guide</a>
+        <button class="nav-cta" id="footerStartBtn" style="background:transparent;color:#1f3a5c;padding:0;font-weight:500;font-size:0.95rem;cursor:pointer;border:none;font-family:inherit;">Start Practice</button>
       </div>
       <div class="footer-credit">Designed &amp; built by Zenith Web</div>
     </div>
   </footer>
+
+  <!-- Code Modal -->
+  <div class="modal-overlay" id="codeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal"><i class="fas fa-xmark"></i></button>
+      <h2 id="modalTitle">Enter Exam Code</h2>
+      <p class="modal-sub">Enter the 6-character code provided to you to continue.</p>
+      <div class="input-group">
+        <label for="codeInput">Exam Code</label>
+        <input type="text" id="codeInput" maxlength="6" placeholder="e.g. A40TX9" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+        <div class="error-message" id="errorMessage">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="errorText">Invalid or already used code.</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="verifyBtn">Verify &amp; Start <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <p class="modal-footer-note"><i class="fas fa-lock"></i> Each code can only be used once.</p>
+    </div>
+  </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -931,6 +1175,7 @@
         });
       }
 
+      // Mobile menu
       const hamburger = document.getElementById('hamburgerBtn');
       const mobileMenu = document.getElementById('mobileMenu');
       const closeMobile = document.getElementById('closeMobileMenu');
@@ -996,6 +1241,7 @@
         });
       }
 
+      // Navbar scroll
       const navbar = document.getElementById('navbar');
       let scrollTimeout;
 
@@ -1011,6 +1257,7 @@
         });
       }, { passive: true });
 
+      // Theme
       const themeToggle = document.getElementById('themeToggle');
       const themeIcon = document.getElementById('themeIcon');
       const themeLabel = document.getElementById('themeLabel');
@@ -1047,6 +1294,7 @@
         });
       }
 
+      // Smooth scroll for anchor links
       document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
           const targetId = this.getAttribute('href');
@@ -1061,6 +1309,152 @@
         });
       });
 
+      // --- Code Modal Logic ---
+      const modal = document.getElementById('codeModal');
+      const codeInput = document.getElementById('codeInput');
+      const verifyBtn = document.getElementById('verifyBtn');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const errorMessage = document.getElementById('errorMessage');
+      const errorText = document.getElementById('errorText');
+
+      let isVerifying = false;
+      let activeTrigger = null;
+
+      function openModal(triggerElement) {
+        activeTrigger = triggerElement || null;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        codeInput.value = '';
+        errorMessage.classList.remove('visible');
+        verifyBtn.disabled = false;
+        verifyBtn.innerHTML = 'Verify &amp; Start <i class="fas fa-arrow-right"></i>';
+        setTimeout(() => codeInput.focus(), 100);
+      }
+
+      function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        isVerifying = false;
+        if (activeTrigger) {
+          setTimeout(() => activeTrigger.focus(), 100);
+          activeTrigger = null;
+        }
+      }
+
+      function showError(msg) {
+        errorText.textContent = msg || 'Invalid or already used code.';
+        errorMessage.classList.add('visible');
+      }
+
+      function hideError() {
+        errorMessage.classList.remove('visible');
+      }
+
+      function handleCodeSubmit() {
+        if (isVerifying) return;
+
+        let code = codeInput.value.trim();
+        code = code.toUpperCase();
+        codeInput.value = code;
+
+        hideError();
+
+        if (code.length !== 6) {
+          showError('Please enter exactly 6 characters.');
+          return;
+        }
+
+        isVerifying = true;
+        verifyBtn.disabled = true;
+        verifyBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+
+        fetch('/api/verify-code', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ code: code })
+        })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Server error: ' + response.status);
+          }
+          return response.json();
+        })
+        .then(data => {
+          isVerifying = false;
+          verifyBtn.disabled = false;
+          verifyBtn.innerHTML = 'Verify &amp; Start <i class="fas fa-arrow-right"></i>';
+
+          if (data.success === true) {
+            closeModal();
+            window.location.href = '/exam';
+          } else {
+            showError(data.message || 'Invalid or already used code.');
+            codeInput.focus();
+            codeInput.select();
+          }
+        })
+        .catch(err => {
+          isVerifying = false;
+          verifyBtn.disabled = false;
+          verifyBtn.innerHTML = 'Verify &amp; Start <i class="fas fa-arrow-right"></i>';
+          showError('Network error. Please check your connection and try again.');
+          console.warn('Code verification error:', err.message);
+          codeInput.focus();
+        });
+      }
+
+      // Event listeners for code modal
+      modalCloseBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeModal();
+        }
+      });
+
+      codeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleCodeSubmit();
+        }
+      });
+
+      codeInput.addEventListener('input', function() {
+        this.value = this.value.toUpperCase();
+        hideError();
+      });
+
+      verifyBtn.addEventListener('click', handleCodeSubmit);
+
+      // ---- Open modal from all entry points ----
+      function openCodeModal(e) {
+        e.preventDefault();
+        // Close mobile menu first if open
+        if (mobileMenu.classList.contains('open')) {
+          closeMenu();
+        }
+        openModal(e.currentTarget);
+      }
+
+      const navStartBtn = document.getElementById('navStartBtn');
+      const mobileStartBtn = document.getElementById('mobileStartBtn');
+      const confirmStartBtn = document.getElementById('confirmStartBtn');
+      const footerStartBtn = document.getElementById('footerStartBtn');
+
+      navStartBtn.addEventListener('click', openCodeModal);
+      mobileStartBtn.addEventListener('click', openCodeModal);
+      confirmStartBtn.addEventListener('click', openCodeModal);
+      footerStartBtn.addEventListener('click', openCodeModal);
+
+      // --- GSAP Init ---
       if (!initGSAP()) {
         const checkGSAP = setInterval(() => {
           if (initGSAP()) {
